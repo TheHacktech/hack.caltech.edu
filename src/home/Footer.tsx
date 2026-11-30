@@ -57,21 +57,6 @@ export function Footer({ openInterest }: { openInterest: () => void }) {
             <p className="title footer-list-title has-after">Useful Links</p>
             <ul>
               <li>
-                <a href="https://hackp.ac/coc" className="footer-link">
-                  MLH Code of Conduct
-                </a>
-              </li>
-              <li>
-                <a href={sponsorPacket} className="footer-link" target="_blank" rel="noopener">
-                  2027 Sponsor Packet
-                </a>
-              </li>
-              <li>
-                <a href="https://github.com/TheHacktech/hack.caltech.edu-old" className="footer-link">
-                  Old Website
-                </a>
-              </li>
-              <li>
                 <button
                   type="button"
                   className="footer-link"
@@ -80,6 +65,16 @@ export function Footer({ openInterest }: { openInterest: () => void }) {
                 >
                   Register Hacker Interest
                 </button>
+              </li>
+              <li>
+                <a href="https://static.mlh.io/docs/mlh-code-of-conduct.pdf" className="footer-link">
+                  MLH Code of Conduct
+                </a>
+              </li>
+              <li>
+                <a href={sponsorPacket} className="footer-link" target="_blank" rel="noopener">
+                  2027 Sponsor Packet
+                </a>
               </li>
               <li>
                 <a href={siteUrl('organizer-interest')} className="footer-link">
