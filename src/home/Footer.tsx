@@ -81,6 +81,8 @@ export function Footer({ openInterest }: { openInterest: () => void }) {
                   Organizer Interest Form
                 </a>
               </li>
+              <li><a href={siteUrl('applicant-privacy/')} className="footer-link">Applicant Privacy Policy</a></li>
+              <li><a href={siteUrl('applicant-terms/')} className="footer-link">Applicant Terms of Service</a></li>
             </ul>
           </div>
           <div className="footer-list">
