@@ -3,7 +3,9 @@ import { Particles } from '../components/Particles';
 import { mount } from '../components/mount';
 import { About } from './About';
 import { Faq } from './Faq';
-import { Footer, PageUtilities, VenueMap } from './Footer';
+import { BackToTop } from './BackToTop';
+import { Footer } from './Footer';
+import { VenueMap } from './VenueMap';
 import { Header } from './Header';
 import { Hero } from './Hero';
 import { InquiryDialog } from './InquiryDialog';
@@ -40,7 +42,7 @@ function HomePage() {
         </div>
       </main>
       <Footer openInterest={openInterest} />
-      <PageUtilities />
+      <BackToTop />
       <InterestDialog open={dialog === 'interest'} onClose={closeDialog} />
       <InquiryDialog open={dialog === 'inquiry'} onClose={closeDialog} />
     </>

@@ -32,10 +32,11 @@ If you have an older clone of the HTML site, point its remote to the [HTML archi
 
 ## Changing the content
 
-- `src/home/content.ts` holds the date, sponsors, stats, and FAQ copy.
+- [Homepage content](src/home/content.ts) holds the date, sponsors, stats, and FAQ copy. [Homepage layout](src/home/main.tsx) shows the sections in display order and connects the hacker and sponsor buttons to their dialogs.
 - `src/organizer/content.ts` holds the organizer timeline, photos, company logos, and roles. Keep the Google Forms choice values in sync with the published organizer form.
 - `src/live/content.ts` is the archived 2026 event schedule and venue list.
 - `src/components/googleForms.ts` contains the shared submission code. Google Forms accepts the browser requests but does not provide a readable confirmation to the site.
+- The applicant [privacy policy](public/applicant-privacy/index.html) and [terms](public/applicant-terms/index.html) are static HTML. The [application portal](https://github.com/TheHacktech/application-portal) has its own repo.
 - `src/styles/` holds the original visual system and route-specific styles. `public/` contains the images, PDFs, manifest, and Apache rewrite rules.
 
 Sponsor sizes are grouped into separate rows (`largeplus`, `large`, `medium`, `small`). Mobile layouts wrap within each tier. The logos represent past partners. Update the note and roster together when announcing the 2027 sponsors. The MLH badge is the original 2026 asset, pending an approved 2027 badge.
