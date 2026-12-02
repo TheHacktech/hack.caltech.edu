@@ -1,7 +1,8 @@
-// Vite emits every production module one directory below the site root, in assets/.
-// Resolving from the module keeps links portable on both Caltech and GitHub Pages.
-const siteRoot = new URL(import.meta.env.DEV ? '/' : '../', import.meta.url);
+// The directory versions of these pages sit one level below the site's images.
+// Keep URLs relative to the page so archives can replay each asset as its own type.
+const inPageDirectory = /\/(?:live|organizer-interest)\/(?:index\.html)?$/.test(window.location.pathname);
+const siteRoot = inPageDirectory ? '../' : './';
 
 export function siteUrl(path = '') {
-  return new URL(path, siteRoot).href;
+  return siteRoot + path;
 }
