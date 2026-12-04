@@ -68,7 +68,5 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v5
-      - name: Pull the published branch and verify the live homepage
-        env:
-          CALTECH_WEBSITE_PULL_KEY: ${{ secrets.CALTECH_WEBSITE_PULL_KEY }}
-        run: bash .github/scripts/update-caltech.sh
+      - name: Verify the release on the public Caltech site
+        run: bash .github/scripts/verify-caltech.sh
