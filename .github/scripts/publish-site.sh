@@ -19,6 +19,9 @@ git fetch --depth=1 origin "refs/heads/$branch"
 git worktree add --detach "$target" FETCH_HEAD
 # Bundle hashes can change without changing the length or timestamp of the HTML.
 rsync -a --checksum --delete --exclude=.git release/site/ "$target/"
+if [[ "$branch" == prod ]]; then
+  printf '%s\n' "$revision" > "$target/release-revision.txt"
+fi
 git -C "$target" add --all
 
 current=$(git ls-remote --exit-code origin refs/heads/master | cut -f1)

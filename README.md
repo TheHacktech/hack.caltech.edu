@@ -60,6 +60,8 @@ At **8:17 a.m. Pacific** each day, Actions compares the source commit on `master
 1. Review the latest changes on staging. The release workflow builds the latest `master`, so check whether anything else has merged since you tested.
 2. Open [Deploy production](https://github.com/TheHacktech/hack.caltech.edu/actions/workflows/production.yml), choose **Run workflow**, select `master`, and run it.
 3. Wait for the production job to finish. The newest deployment commit on `prod` records the source revision it built. If `master` advances during the build, the job stops. Review the newer staging version before running it again.
-4. Open the [live Caltech site](https://hack.caltech.edu/) after the next scheduled check. Every 30 seconds Portal compares the GitHub `prod` commit with the revision it serves. When they differ, it fetches and fast-forwards the checkout. Matching revisions require only a remote ref lookup. GitHub Actions performs the build.
+4. Wait for **verify-live** to pass. GitHub triggers the existing Caltech pull over SSH and compares both the [public release revision](https://hack.caltech.edu/release-revision.txt) and the [live homepage](https://hack.caltech.edu/) with the published build. The daily run also performs this check when the build is already on `prod`.
+
+Caltech restricts the repository secret `CALTECH_WEBSITE_PULL_KEY` to the website pull command. The workflow verifies the server identity using `.github/scripts/caltech-known-hosts`. The existing Caltech cron job remains a fallback.
 
 Both compiled branches contain the complete static site at their root, including directory indexes for the clean URLs and the original `.html` entry points.

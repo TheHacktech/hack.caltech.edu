@@ -30,7 +30,7 @@ jobs:
           if [[ "$GITHUB_EVENT_NAME" == schedule ]]; then
             source_revision='%(trailers:key=Source-commit,valueonly)'
             if [[ "$(git log -1 --format="$source_revision")" == "$GITHUB_SHA" ]]; then
-              echo "Production already serves this revision."
+              echo "The prod branch already contains this revision."
               deploy=false
             else
               git fetch --no-tags --depth=1 origin refs/heads/staging
@@ -60,3 +60,15 @@ jobs:
           path: release
       - name: Publish prod
         run: bash .github/scripts/publish-site.sh prod
+
+  verify-live:
+    needs: [check, production]
+    if: ${{ !cancelled() && needs.check.result == 'success' && (needs.production.result == 'success' || needs.check.outputs.deploy == 'false') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - name: Pull the published branch and verify the live homepage
+        env:
+          CALTECH_WEBSITE_PULL_KEY: ${{ secrets.CALTECH_WEBSITE_PULL_KEY }}
+        run: bash .github/scripts/update-caltech.sh
