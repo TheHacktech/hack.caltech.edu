@@ -192,7 +192,7 @@ export const faq = [
   {
     question: 'Who can participate?',
     answer:
-      'We welcome enrolled undergraduate students at four-year colleges and community colleges. Graduate students are eligible only if they’re enrolled in a Caltech master’s or PhD program. Everyone must be at least 18 to sign the waiver and attend. There are no exceptions to the age requirement.',
+      'We welcome enrolled undergraduate students at four-year colleges and community colleges. Graduate students are eligible only if they’re enrolled in a Caltech master’s or PhD program. Applicants must be between 18 and 30 years old, inclusive. There are no exceptions to the age requirement.',
   },
   {
     question: 'How many people are on a team?',
