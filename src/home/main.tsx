@@ -9,7 +9,6 @@ import { VenueMap } from './VenueMap';
 import { Header } from './Header';
 import { Hero } from './Hero';
 import { InquiryDialog } from './InquiryDialog';
-import { InterestDialog } from './InterestDialog';
 import { Sponsors } from './Sponsors';
 import { goToSection, openLegacySection } from './sectionNavigation';
 import { enableProductionAnalytics } from './productionAnalytics';
@@ -20,10 +19,8 @@ import '../styles/home.css';
 import '../styles/home-dialog.css';
 
 function HomePage() {
-  const [dialog, setDialog] = useState<'interest' | 'inquiry' | null>(null);
+  const [inquiryOpen, setInquiryOpen] = useState(false);
   useEffect(openLegacySection, []);
-  const openInterest = () => setDialog('interest');
-  const closeDialog = () => setDialog(null);
 
   return (
     <>
@@ -33,7 +30,7 @@ function HomePage() {
       <Particles prominent />
       <Header />
       <main id="main-content" tabIndex={-1}>
-        <Hero openInterest={openInterest} openInquiry={() => setDialog('inquiry')} />
+        <Hero openInquiry={() => setInquiryOpen(true)} />
         <div className="home-content">
           <About />
           <Sponsors />
@@ -41,10 +38,9 @@ function HomePage() {
           <VenueMap />
         </div>
       </main>
-      <Footer openInterest={openInterest} />
+      <Footer />
       <BackToTop />
-      <InterestDialog open={dialog === 'interest'} onClose={closeDialog} />
-      <InquiryDialog open={dialog === 'inquiry'} onClose={closeDialog} />
+      <InquiryDialog open={inquiryOpen} onClose={() => setInquiryOpen(false)} />
     </>
   );
 }

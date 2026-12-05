@@ -2,7 +2,8 @@ import { siteUrl } from '../components/siteUrl';
 export const eventDate = 'February 26–28, 2027';
 // Set this to the season badge image URL supplied by MLH to display it in the header.
 export const mlhBadgeImageUrl = '';
-export const showHackerNotification = false;
+export const applicationPortalUrl = '/portal/';
+export const showHackerNotification = true;
 export const sponsorPacket = siteUrl('2027/hacktech-2027-sponsorship-packet.pdf');
 
 export const stats = [
@@ -169,7 +170,7 @@ export const faq = [
   {
     question: 'How can I participate in Hacktech?',
     answer:
-      'The full application for Hacktech 2027 opens on this website on December 5, 2026. Until then, click “I’m a Hacker!” at the top of the page to fill out the interest form. We’ll email you when applications open. To apply, complete the full application once it opens.',
+      'Applications for Hacktech 2027 are now open! Click “I’m a Hacker!” at the top of the page to apply.',
   },
   {
     question: 'Where is the event held?',

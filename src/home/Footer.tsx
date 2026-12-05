@@ -1,6 +1,6 @@
 import { siteUrl } from '../components/siteUrl';
 import { createElement } from 'react';
-import { sponsorPacket } from './content';
+import { applicationPortalUrl, sponsorPacket } from './content';
 import { goToSection } from './sectionNavigation';
 
 const socialLinks = [
@@ -10,7 +10,7 @@ const socialLinks = [
   { name: 'Twitch', icon: 'logo-twitch', href: 'https://m.twitch.tv/teamhacktech/home' },
 ];
 
-export function Footer({ openInterest }: { openInterest: () => void }) {
+export function Footer() {
   return (
     <footer className="footer" id="footer">
       <div className="section footer-top">
@@ -39,14 +39,7 @@ export function Footer({ openInterest }: { openInterest: () => void }) {
             <p className="title footer-list-title has-after">Useful Links</p>
             <ul>
               <li>
-                <button
-                  type="button"
-                  className="footer-link"
-                  aria-haspopup="dialog"
-                  onClick={openInterest}
-                >
-                  Register Hacker Interest
-                </button>
+                <a href={applicationPortalUrl} className="footer-link">Apply to Hacktech 2027</a>
               </li>
               <li>
                 <a href="https://static.mlh.io/docs/mlh-code-of-conduct.pdf" className="footer-link">
