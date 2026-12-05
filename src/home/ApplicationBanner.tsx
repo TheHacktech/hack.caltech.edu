@@ -3,25 +3,12 @@ import { applicationPortalUrl } from './content';
 import { trackApplyClick } from './productionAnalytics';
 
 export function ApplicationBanner() {
-  const [phase, setPhase] = useState<'visible' | 'leaving' | 'hidden'>(() =>
-    window.scrollY > 0 ? 'hidden' : 'visible'
-  );
+  const [phase, setPhase] = useState<'visible' | 'leaving' | 'hidden'>('visible');
 
   useEffect(() => {
     if (phase !== 'visible') return;
-    const dismiss = () => setPhase('leaving');
-    let lastY = Math.max(0, window.scrollY);
-    const onScroll = () => {
-      const y = Math.max(0, window.scrollY);
-      if (y > lastY) dismiss();
-      lastY = y;
-    };
-    const timer = window.setTimeout(dismiss, 10_000);
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => {
-      window.clearTimeout(timer);
-      window.removeEventListener('scroll', onScroll);
-    };
+    const timer = window.setTimeout(() => setPhase('leaving'), 10_000);
+    return () => window.clearTimeout(timer);
   }, [phase]);
 
   if (phase === 'hidden') return null;
