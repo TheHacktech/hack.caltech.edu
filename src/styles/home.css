@@ -175,7 +175,7 @@
     aspect-ratio: 1476 / 372;
   }
   /* Use the wordmark's right edge unless the floating badge occupies that space. */
-  .header-bar .navbar {
+  #mlh-trust-badge ~ .navbar {
     margin-right: max(0px, calc(98px + clamp(18px, 2vw, 40px) - (100vw - 100%) / 2));
   }
 }

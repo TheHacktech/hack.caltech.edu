@@ -1,5 +1,7 @@
 import { siteUrl } from '../components/siteUrl';
 export const eventDate = 'February 26–28, 2027';
+// Set this to the season badge image URL supplied by MLH to display it in the header.
+export const mlhBadgeImageUrl = '';
 export const showHackerNotification = false;
 export const sponsorPacket = siteUrl('2027/hacktech-2027-sponsorship-packet.pdf');
 
