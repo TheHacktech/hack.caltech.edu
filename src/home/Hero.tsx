@@ -3,6 +3,7 @@ import { useRef } from 'react';
 import { applicationPortalUrl, eventDate, showHackerNotification } from './content';
 import { useHeroParallax } from './useHeroParallax';
 import { HeroFlares } from './HeroFlares';
+import { trackApplyClick } from './productionAnalytics';
 
 interface HeroProps {
   openInquiry: () => void;
@@ -23,7 +24,7 @@ export function Hero({ openInquiry }: HeroProps) {
         </p>
         <div className="hero-actions">
           <div className="btn-wrapper">
-            <a href={applicationPortalUrl} className="btn action-button">
+            <a href={applicationPortalUrl} className="btn action-button" onClick={() => trackApplyClick('hero')}>
               I'm a Hacker!
             </a>
             {showHackerNotification && (

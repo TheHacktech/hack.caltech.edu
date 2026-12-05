@@ -1,4 +1,30 @@
 /* Homepage composition and interactive details. */
+.home-summary { padding-block: 5rem; }
+.home-summary a { display: inline; color: var(--text-orange); text-decoration: underline; }
+.apply-banner {
+  position: fixed;
+  z-index: 15;
+  inset-inline: 12px;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  margin-inline: auto;
+  width: fit-content;
+  max-width: calc(100% - 24px);
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 10px 14px 18px;
+  border: 1px solid #76543d;
+  border-inline-start: 4px solid #ff985b;
+  border-radius: 8px;
+  background: #241e1b;
+  color: #eee4dc;
+  box-shadow: 0 6px 24px #0006;
+  font: 1.4rem/1.5 'Work Sans', sans-serif;
+}
+.apply-banner strong { display: block; color: #fff5ec; font: 700 1.8rem/1.4 Oxanium, sans-serif; }
+.apply-banner a, .apply-banner time { display: inline; }
+.apply-banner a { color: #ffb581; text-decoration: underline; text-underline-offset: 2px; }
+.apply-banner button { padding: 0; width: 36px; height: 36px; flex: none; color: #eee4dc; font-size: 2.2rem; }
 /* Buttons follow their labels; the artwork gets its own full-width scene. */
 .hero-actions {
   display: flex;

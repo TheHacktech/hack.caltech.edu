@@ -2,6 +2,7 @@ import { siteUrl } from '../components/siteUrl';
 import { createElement } from 'react';
 import { applicationPortalUrl, sponsorPacket } from './content';
 import { goToSection } from './sectionNavigation';
+import { trackApplyClick } from './productionAnalytics';
 
 const socialLinks = [
   { name: 'Instagram', icon: 'logo-instagram', href: 'https://www.instagram.com/hacktechbycaltech/' },
@@ -39,7 +40,7 @@ export function Footer() {
             <p className="title footer-list-title has-after">Useful Links</p>
             <ul>
               <li>
-                <a href={applicationPortalUrl} className="footer-link">Apply to Hacktech 2027</a>
+                <a href={applicationPortalUrl} className="footer-link" onClick={() => trackApplyClick('footer')}>Apply to Hacktech 2027</a>
               </li>
               <li>
                 <a href="https://static.mlh.io/docs/mlh-code-of-conduct.pdf" className="footer-link">

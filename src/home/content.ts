@@ -2,8 +2,9 @@ import { siteUrl } from '../components/siteUrl';
 export const eventDate = 'February 26–28, 2027';
 // Set this to the season badge image URL supplied by MLH to display it in the header.
 export const mlhBadgeImageUrl = 'https://logged-assets.s3.amazonaws.com/trust-badge/2027/mlh-trust-badge-2027-white.svg';
-export const applicationPortalUrl = '/portal/';
-export const showHackerNotification = true;
+export const applicationPortalUrl = 'https://hack.caltech.edu/portal/';
+// The last minute to apply is January 9 at 11:59 p.m. Pacific.
+export const showHackerNotification = Date.now() < Date.parse('2027-01-10T00:00:00-08:00');
 export const sponsorPacket = siteUrl('2027/hacktech-2027-sponsorship-packet.pdf');
 
 export const stats = [

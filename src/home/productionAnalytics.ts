@@ -22,3 +22,9 @@ export function enableProductionAnalytics() {
   site.gtag('config', 'G-72Z617HLV6');
   loadScript('https://www.googletagmanager.com/gtag/js?id=G-72Z617HLV6');
 }
+
+export function trackApplyClick(placement: 'hero' | 'footer' | 'banner') {
+  if (['hack.caltech.edu', 'www.hack.caltech.edu'].includes(location.hostname)) {
+    (window as SiteWindow).gtag?.('event', 'apply_click', { placement });
+  }
+}
