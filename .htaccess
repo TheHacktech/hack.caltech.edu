@@ -6,7 +6,7 @@ RewriteCond %{REQUEST_FILENAME}\.html -f
 RewriteRule ^([^/]+)$ $1.html [L]
 
 # Match the original request so Apache's internal /index.html lookup
-# leaves the three public page URLs indexable. PDFs and aliases get noindex.
+# leaves public pages indexable. Allow their branding and event images too.
 <IfModule mod_headers.c>
-  Header always set X-Robots-Tag "noindex" "expr=%{THE_REQUEST} !~ m#^[A-Z]+ +/(?:(?:organizer-interest|live)/?)?(?:[?][^ ]*)? +HTTP/#"
+  Header always set X-Robots-Tag "noindex" "expr=%{THE_REQUEST} !~ m#^[A-Z]+ +/(?:(?:organizer-interest|live)/?|(?:favicon|tmp_preview)\.png|llms\.txt|(?:images|2025/previews)/[a-zA-Z0-9_./-]+\.(?:png|webp|svg|jpe?g))?(?:[?][^ ]*)? +HTTP/#"
 </IfModule>
