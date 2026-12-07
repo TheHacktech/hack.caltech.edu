@@ -127,9 +127,8 @@ function LivePage() {
           >
             <img src={siteUrl('images/logo-text.svg')} alt="Hacktech" />
           </button>
-          <div className="live-indicator" aria-label="Live site status">
-            <span className="live-dot" aria-hidden="true" />
-            <span>Live</span>
+          <div className="live-indicator" aria-label="Archived event guide">
+            <span>2026 archive</span>
           </div>
         </div>
         <nav className="live-tabs" aria-label="Live site navigation">

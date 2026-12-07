@@ -1,15 +1,15 @@
 import { siteUrl } from '../components/siteUrl';
 import { useRef } from 'react';
-import { eventDate, showHackerNotification } from './content';
+import { applicationPortalUrl, eventDate, showHackerNotification } from './content';
 import { useHeroParallax } from './useHeroParallax';
 import { HeroFlares } from './HeroFlares';
+import { trackApplyClick } from './productionAnalytics';
 
 interface HeroProps {
-  openInterest: () => void;
   openInquiry: () => void;
 }
 
-export function Hero({ openInterest, openInquiry }: HeroProps) {
+export function Hero({ openInquiry }: HeroProps) {
   const hero = useRef<HTMLElement>(null);
   useHeroParallax(hero);
 
@@ -24,15 +24,9 @@ export function Hero({ openInterest, openInquiry }: HeroProps) {
         </p>
         <div className="hero-actions">
           <div className="btn-wrapper">
-            <button
-              type="button"
-              className="btn action-button"
-              aria-haspopup="dialog"
-              aria-controls="hacker-interest"
-              onClick={openInterest}
-            >
+            <a href={applicationPortalUrl} className="btn action-button" onClick={() => trackApplyClick('hero')}>
               I'm a Hacker!
-            </button>
+            </a>
             {showHackerNotification && (
               <span className="notification-bubble" aria-hidden="true">1</span>
             )}

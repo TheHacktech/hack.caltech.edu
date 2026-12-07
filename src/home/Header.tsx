@@ -1,5 +1,6 @@
 import { siteUrl } from '../components/siteUrl';
 import { useEffect, useRef, useState } from 'react';
+import { mlhBadgeImageUrl } from './content';
 import { goToSection } from './sectionNavigation';
 
 const navigation = [
@@ -45,18 +46,11 @@ export function Header() {
     <header ref={header} className="header">
       <div className="container">
         <div className="header-bar">
-          <a
-            id="mlh-trust-badge"
-            href="https://mlh.io/na?utm_source=na-hackathon&utm_medium=TrustBadge&utm_campaign=2026-season&utm_content=white"
-            target="_blank"
-            rel="noopener"
-            aria-label="Major League Hacking 2026 season"
-          >
-            <img
-              src={siteUrl('images/mlh-trust-badge-2026-white.svg')}
-              alt="Major League Hacking 2026 Hackathon Season"
-            />
-          </a>
+          {mlhBadgeImageUrl && (
+            <a id="mlh-trust-badge" href="https://mlh.io/na" target="_blank" rel="noopener">
+              <img src={mlhBadgeImageUrl} alt="Major League Hacking hackathon season" />
+            </a>
+          )}
           <button type="button" className="logo" onClick={() => navigate('home')}>
             <img src={siteUrl('images/logo.webp')} className="logo-img" alt="Hacktech home" />
           </button>

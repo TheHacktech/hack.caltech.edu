@@ -1,6 +1,10 @@
 import { siteUrl } from '../components/siteUrl';
 export const eventDate = 'February 26–28, 2027';
-export const showHackerNotification = false;
+// Set this to the season badge image URL supplied by MLH to display it in the header.
+export const mlhBadgeImageUrl = 'https://logged-assets.s3.amazonaws.com/trust-badge/2027/mlh-trust-badge-2027-white.svg';
+export const applicationPortalUrl = 'https://hack.caltech.edu/portal/';
+// The last minute to apply is January 9 at 11:59 p.m. Pacific.
+export const showHackerNotification = Date.now() < Date.parse('2027-01-10T00:00:00-08:00');
 export const sponsorPacket = siteUrl('2027/hacktech-2027-sponsorship-packet.pdf');
 
 export const stats = [
@@ -167,7 +171,7 @@ export const faq = [
   {
     question: 'How can I participate in Hacktech?',
     answer:
-      'The full application for Hacktech 2027 opens on this website on December 5, 2026. Until then, click “I’m a Hacker!” at the top of the page to fill out the interest form. We’ll email you when applications open. To apply, complete the full application once it opens.',
+      'Applications for Hacktech 2027 are now open! Click “I’m a Hacker!” at the top of the page to apply.',
   },
   {
     question: 'Where is the event held?',
@@ -192,7 +196,7 @@ export const faq = [
   {
     question: 'Who can participate?',
     answer:
-      'We welcome enrolled undergraduate students at four-year colleges and community colleges. Graduate students are eligible only if they’re enrolled in a Caltech master’s or PhD program. Everyone must be at least 18 to sign the waiver and attend. There are no exceptions to the age requirement.',
+      'We welcome enrolled undergraduate students at four-year colleges and community colleges. Master’s and PhD students from any university can apply.',
   },
   {
     question: 'How many people are on a team?',
