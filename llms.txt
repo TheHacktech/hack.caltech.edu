@@ -1,0 +1,15 @@
+# Hacktech 2027
+
+> Hacktech is Caltech’s annual intercollegiate hackathon in Pasadena, California. The 2027 event runs February 26–28. Students have 36 hours to build a project, individually or in teams of up to four.
+
+The 2027 tracks are Healthcare, Education, and AI Agents. In 2026, more than 350 hackers from over 60 universities participated. Each student applies individually and can link their application to teammates using a team code.
+
+## Official 2027 resources
+
+- [Hacktech homepage and FAQ](https://hack.caltech.edu/): Event information, eligibility, travel reimbursement, and organizer contact details.
+- [Hacker application portal](https://hack.caltech.edu/portal/): Apply by January 9, 2027 at 11:59 p.m. Pacific. Late applications are not accepted.
+- [2027 sponsorship packet](https://hack.caltech.edu/2027/hacktech-2027-sponsorship-packet.pdf): Information for prospective event sponsors.
+
+## Archive
+
+- [Hacktech 2026 event guide](https://hack.caltech.edu/live/): The previous event’s schedule and campus guide.
