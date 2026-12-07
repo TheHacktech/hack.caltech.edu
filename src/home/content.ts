@@ -196,7 +196,7 @@ export const faq = [
   {
     question: 'Who can participate?',
     answer:
-      'We welcome enrolled undergraduate students at four-year colleges and community colleges. Master’s and PhD students from any university can apply.',
+      'We welcome enrolled undergraduate students at four-year colleges and community colleges. Graduate students are eligible only if they are enrolled in a master’s or PhD program at Caltech.',
   },
   {
     question: 'How many people are on a team?',
