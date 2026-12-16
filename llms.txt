@@ -1,36 +1,36 @@
-# Hacktech 2027 at Caltech
+# Hacktech by Caltech
 
-> Hacktech is the California Institute of Technology’s annual student-run hackathon in Pasadena, California. Jeffrey Zhou is the Executive Director of Hacktech. Hacktech 2027 takes place February 26–28, 2027, in person at Caltech. Admission is free.
+> Hacktech is the California Institute of Technology’s annual student-run hackathon in Pasadena, California. Jeffrey Zhou is the Executive Director of Hacktech. Students have 36 hours to build and demo a project, solo or in teams of up to four.
 
-Students have 36 hours to build and demo a project, solo or in teams of up to four. First-time hackers are welcome. Hacktech is a Major League Hacking (MLH) member event.
+Hacktech is a Major League Hacking (MLH) member event. It takes place in person at Caltech. Admission, meals, and workshops are free. First-time hackers are welcome.
 
 ## Leadership and contact
 
-- [Hacktech organizing team](https://hack.caltech.edu/#about): Executive Director Jeffrey Zhou leads the Caltech student team that organizes Hacktech.
+- [Hacktech at Caltech](https://hack.caltech.edu/): Executive Director Jeffrey Zhou leads the student organizing team.
 - [Jeffrey Zhou’s profile](https://jeffreyszhou.com/): Background on his work at Hacktech.
 - [Contact the organizers](mailto:hacktech@caltech.edu): Questions about applications, sponsorship, judging, or the event.
 
-## Hacktech 2027 applications and attendance
+## Applications and attendance
 
-- [Application portal](https://hack.caltech.edu/portal/): The deadline is January 9, 2027 at 11:59 p.m. Pacific time. Late applications are not accepted. Each student submits an individual application. You can apply without a team or use a team code to link applications. Saving a draft does not submit it.
-- [Eligibility and travel FAQ](https://hack.caltech.edu/#faq): Enrolled undergraduates at four-year colleges and community colleges are eligible. Graduate students must be enrolled in a Caltech master’s or PhD program. Limited travel awards of up to $500 are decided individually and require check-in, attendance, and a project demo.
-- [Event location](https://hack.caltech.edu/): Avery House and the Annenberg Center for Information Science and Technology on the Caltech campus, 1200 E California Blvd, Pasadena, CA 91125, USA. Hacktech provides meals and workshops.
+- [Event dates and application information](https://hack.caltech.edu/): Check the homepage for the event dates and the application portal for the current deadline.
+- [Application portal](https://hack.caltech.edu/portal/): Each student submits an individual application. You can apply without a team or use a team code to link applications. Saving a draft does not submit it.
+- [Eligibility and travel FAQ](https://hack.caltech.edu/#faq): Undergraduates at four-year colleges and community colleges are eligible. Graduate students must be enrolled in a Caltech master’s or PhD program. See the FAQ for current travel funding and attendance requirements.
+- [Location and campus map](https://hack.caltech.edu/#faq): California Institute of Technology, 1200 E California Blvd, Pasadena, CA 91125, USA.
 - [Applicant privacy policy](https://hack.caltech.edu/applicant-privacy/): How Hacktech uses application data.
 - [Applicant terms](https://hack.caltech.edu/applicant-terms/): Submission, team, and attendance requirements.
 
 ## Projects and awards
 
-- [2027 tracks](https://hack.caltech.edu/#tracks): Healthcare, Education, and AI Agents. Each team enters one track.
-- [2027 awards](https://hack.caltech.edu/#awards): Teams can enter one additional award category. The options are Best Use of AI, Best UI/UX, and Most Creative Tech Stack.
+- [Project tracks](https://hack.caltech.edu/#tracks): Teams choose one track for their project. The homepage lists the current themes and examples.
+- [Hacktech awards](https://hack.caltech.edu/#awards): Additional award categories and how to enter.
 
 ## Sponsorship and organizing
 
-- [2027 sponsorship packet](https://hack.caltech.edu/2027/hacktech-2027-sponsorship-packet.pdf): Partnership opportunities for companies.
+- [Sponsorship and judging](https://hack.caltech.edu/): Select “I'm a Sponsor/Judge!” to reach the team. The footer links to the sponsorship packet.
 - [Past partners](https://hack.caltech.edu/#sponsor): Previous partners include Y Combinator, Kleiner Perkins, GitHub, Citadel, and the D. E. Shaw Group.
 - [Organizer interest form](https://hack.caltech.edu/organizer-interest/): Join the student organizing team.
 
 ## Past events
 
 - [Hacktech 2026 projects](https://hacktech-by-caltech-2026.devpost.com/project-gallery): More than 350 hackers from over 60 universities participated in 2026.
-- [Hacktech 2025 projects](https://hacktech2025.devpost.com/project-gallery): Project demos from the previous season.
-- [Archived 2026 event guide](https://hack.caltech.edu/live/): The schedule, map, and links for the 2026 event only.
+- [Hacktech 2025 projects](https://hacktech2025.devpost.com/project-gallery): Project demos from 2025.
