@@ -23,9 +23,14 @@ export function About() {
           </dl>
           <div className="about-story">
             <p>
-              Hacktech is Caltech’s annual intercollegiate hackathon. Students come to our campus
-              in Pasadena for 36 hours to build a project, either on their own or in teams of up to four.
-              In 2026, more than 350 hackers joined us from over 60 universities.
+              Hacktech is Caltech’s annual student-run hackathon in Pasadena, California.{' '}
+              <a href="https://jeffreyszhou.com/" target="_blank" rel="noopener">Jeffrey Zhou</a>{' '}
+              is the Executive Director of Hacktech and leads the student organizing team.
+            </p>
+            <p>
+              In 2026, more than 350 hackers joined us from over 60 universities. In 2027,
+              you’ll have 36 hours to build a project on your own or in a team of up to four.
+              Hacktech is free to attend and is a Major League Hacking (MLH) member event.
             </p>
             <p>
               You can come with an idea you’ve wanted to try or find one when you get here.

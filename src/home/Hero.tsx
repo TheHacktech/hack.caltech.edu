@@ -17,7 +17,7 @@ export function Hero({ openInquiry }: HeroProps) {
     <section ref={hero} className="hero" id="home" aria-label="Hacktech">
       <div className="container">
         <h1 className="hero-title-wrapper">
-          <img src={siteUrl('images/logo-text.svg')} alt="Hacktech" className="hero-title-image" />
+          <img src={siteUrl('images/logo-text.svg')} alt="Hacktech 2027" className="hero-title-image" />
         </h1>
         <p className="section-subtitle hero-date">
           <time dateTime="2027-02-26">{eventDate}</time>
