@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { applicationPortalUrl } from './content';
+import { deadlineLabel, applicationDeadline } from './schedule';
 import { trackApplyClick } from './productionAnalytics';
 
 export function ApplicationBanner() {
@@ -19,7 +20,7 @@ export function ApplicationBanner() {
       <p>
         <strong id="apply-banner-title">Applications are now open!</strong>{' '}
         Click <a href={applicationPortalUrl} onClick={() => trackApplyClick('banner')}>I’m a Hacker!</a> to get started.{' '}
-        Apply by <time dateTime="2027-01-09T23:59:00-08:00">January 9, 2027 at 11:59 p.m. PT</time>.
+        Apply by <time dateTime={applicationDeadline}>{deadlineLabel}</time>.
       </p>
       <button type="button" aria-label="Dismiss application announcement" onClick={() => setPhase('leaving')}>×</button>
     </aside>

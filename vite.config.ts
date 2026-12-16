@@ -2,6 +2,7 @@ import { resolve } from 'node:path';
 import { defineConfig } from 'vite';
 import type { Connect, Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
+import { deadlineLabel, eventDate, eventEnd, eventStart } from './src/home/schedule';
 
 const cleanPageUrls: Connect.NextHandleFunction = (request, _response, next) => {
   if (request.url) {
@@ -43,7 +44,20 @@ function localPageRoutes(): Plugin {
 export default defineConfig({
   appType: 'mpa',
   base: './',
-  plugins: [react(), localPageRoutes()],
+  plugins: [
+    react(),
+    localPageRoutes(),
+    {
+      name: 'hacktech-event-dates',
+      transformIndexHtml(html) {
+        return html
+          .replaceAll('{{eventStart}}', eventStart)
+          .replaceAll('{{eventEnd}}', eventEnd)
+          .replaceAll('{{eventDate}}', eventDate)
+          .replaceAll('{{deadlineLabel}}', deadlineLabel);
+      },
+    },
+  ],
   build: {
     rollupOptions: {
       input: {

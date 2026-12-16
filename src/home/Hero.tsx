@@ -1,6 +1,7 @@
 import { siteUrl } from '../components/siteUrl';
 import { useRef } from 'react';
-import { applicationPortalUrl, eventDate, showHackerNotification } from './content';
+import { applicationPortalUrl, showHackerNotification } from './content';
+import { eventDate, eventStart } from './schedule';
 import { useHeroParallax } from './useHeroParallax';
 import { HeroFlares } from './HeroFlares';
 import { trackApplyClick } from './productionAnalytics';
@@ -17,10 +18,10 @@ export function Hero({ openInquiry }: HeroProps) {
     <section ref={hero} className="hero" id="home" aria-label="Hacktech">
       <div className="container">
         <h1 className="hero-title-wrapper">
-          <img src={siteUrl('images/logo-text.svg')} alt="Hacktech" className="hero-title-image" />
+          <img src={siteUrl('images/logo-text.svg')} alt="Hacktech by Caltech" className="hero-title-image" />
         </h1>
         <p className="section-subtitle hero-date">
-          <time dateTime="2027-02-26">{eventDate}</time>
+          <time dateTime={eventStart}>{eventDate}</time>
         </p>
         <div className="hero-actions">
           <div className="btn-wrapper">
