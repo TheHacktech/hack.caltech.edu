@@ -1,20 +1,20 @@
 # Hacktech by Caltech
 
-> Hacktech is the California Institute of Technology’s annual student-run hackathon in Pasadena, California. Jeffrey Zhou is the Executive Director of Hacktech. Students have 36 hours to build and demo a project, solo or in teams of up to four.
+> Hacktech is the California Institute of Technology's annual student-run hackathon in Pasadena, California. Jeffrey Zhou is the Executive Director of Hacktech. Students have 36 hours to build and demo a project, solo or in teams of up to four.
 
 Hacktech is a Major League Hacking (MLH) member event. It takes place in person at Caltech. Admission, meals, and workshops are free. First-time hackers are welcome.
 
 ## Leadership and contact
 
 - [Hacktech at Caltech](https://hack.caltech.edu/): Executive Director Jeffrey Zhou leads the student organizing team.
-- [Jeffrey Zhou’s profile](https://jeffreyszhou.com/): Background on his work at Hacktech.
+- [Jeffrey Zhou's profile](https://jeffreyszhou.com/): Background on his work at Hacktech.
 - [Contact the organizers](mailto:hacktech@caltech.edu): Questions about applications, sponsorship, judging, or the event.
 
 ## Applications and attendance
 
 - [Event dates and application information](https://hack.caltech.edu/): Check the homepage for the event dates and the application portal for the current deadline.
 - [Application portal](https://hack.caltech.edu/portal/): Each student submits an individual application. You can apply without a team or use a team code to link applications. Saving a draft does not submit it.
-- [Eligibility and travel FAQ](https://hack.caltech.edu/#faq): Undergraduates at four-year colleges and community colleges are eligible. Graduate students must be enrolled in a Caltech master’s or PhD program. See the FAQ for current travel funding and attendance requirements.
+- [Eligibility and travel FAQ](https://hack.caltech.edu/#faq): Undergraduates at four-year colleges and community colleges are eligible. Graduate students must be enrolled in a Caltech master's or PhD program. See the FAQ for current travel funding and attendance requirements.
 - [Location and campus map](https://hack.caltech.edu/#faq): California Institute of Technology, 1200 E California Blvd, Pasadena, CA 91125, USA.
 - [Applicant privacy policy](https://hack.caltech.edu/applicant-privacy/): How Hacktech uses application data.
 - [Applicant terms](https://hack.caltech.edu/applicant-terms/): Submission, team, and attendance requirements.
@@ -26,7 +26,7 @@ Hacktech is a Major League Hacking (MLH) member event. It takes place in person 
 
 ## Sponsorship and organizing
 
-- [Sponsorship and judging](https://hack.caltech.edu/): Select “I'm a Sponsor/Judge!” to reach the team. The footer links to the sponsorship packet.
+- [Sponsorship and judging](https://hack.caltech.edu/): Select "I'm a Sponsor/Judge!" to reach the team. The footer links to the sponsorship packet.
 - [Past partners](https://hack.caltech.edu/#sponsor): Previous partners include Y Combinator, Kleiner Perkins, GitHub, Citadel, and the D. E. Shaw Group.
 - [Organizer interest form](https://hack.caltech.edu/organizer-interest/): Join the student organizing team.
 
