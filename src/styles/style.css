@@ -164,14 +164,13 @@ body {
   overflow: hidden;
 }
 
-/* Particles only behind the hero */
-#particles-js {
-  position: absolute;  /* relative to .hero */
-  top: 0;
-  left: 0;
+/* The night sky sits behind every section and stays put while the page scrolls. */
+.star-field {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
   width: 100%;
-  height: 100%;        /* match .hero’s height */
-  z-index: -1;         /* behind hero content */
+  height: 100%;
   pointer-events: none;
 }
 

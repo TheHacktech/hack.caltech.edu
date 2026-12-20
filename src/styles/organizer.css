@@ -4,12 +4,6 @@
   cursor: auto;
   background: radial-gradient(ellipse at 50% 10%, #ff810208, transparent 55%), #171717;
 }
-.organizer-page #particles-js {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  opacity: 0.36;
-}
 .kickoff-banner {
   position: relative;
   z-index: 1;
@@ -348,5 +342,4 @@ noscript a { display: inline; text-decoration: underline; }
   #organizer-form .btn::before { transition: none; }
   .polaroid { transition: none; }
   .form-fields { transition: none; }
-  .organizer-page #particles-js { display: none; }
 }

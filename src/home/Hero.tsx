@@ -1,4 +1,5 @@
 import { siteUrl } from '../components/siteUrl';
+import { StarField } from '../components/StarField';
 import { useRef } from 'react';
 import { eventDate, eventStart } from './schedule';
 import { useHeroParallax } from './useHeroParallax';
@@ -7,6 +8,18 @@ import { HeroSaturn } from './HeroSaturn';
 
 interface HeroProps {
   openInquiry: () => void;
+}
+
+/**
+ * Whether a point of the hero falls on open sky in the wallpaper, which is
+ * 2000 x 1125, scaled to cover the hero and anchored to its bottom centre.
+ */
+function isWallpaperSky(x: number, y: number, width: number, height: number) {
+  const scale = Math.max(width / 2000, height / 1125);
+  const imageX = (x - (width - 2000 * scale) / 2) / scale;
+  const imageY = (y - (height - 1125 * scale)) / scale;
+  const onTower = imageX > 790 && imageX < 1225 && imageY > 130;
+  return imageY < 540 && !onTower;
 }
 
 export function Hero({ openInquiry }: HeroProps) {
@@ -22,6 +35,7 @@ export function Hero({ openInquiry }: HeroProps) {
         className="hero-wallpaper"
         fetchPriority="high"
       />
+      <StarField className="hero-stars" isSky={isWallpaperSky} />
       <div className="container">
         <h1 className="hero-title-wrapper">
           <img src={siteUrl('images/logo-text.svg')} alt="Hacktech by Caltech" className="hero-title-image" />

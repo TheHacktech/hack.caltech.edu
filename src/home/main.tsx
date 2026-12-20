@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react';
-import { Particles } from '../components/Particles';
 import { mount } from '../components/mount';
 import { About } from './About';
 import { Faq } from './Faq';
@@ -8,6 +7,7 @@ import { Footer } from './Footer';
 import { VenueMap } from './VenueMap';
 import { Header } from './Header';
 import { Hero } from './Hero';
+import { StarField } from '../components/StarField';
 import { InquiryDialog } from './InquiryDialog';
 import { Sponsors } from './Sponsors';
 import { goToSection, openLegacySection } from './sectionNavigation';
@@ -27,7 +27,7 @@ function HomePage() {
       <button type="button" className="skip-link" onClick={() => goToSection('main-content')}>
         Skip to content
       </button>
-      <Particles prominent />
+      <StarField />
       <Header />
       <main id="main-content" tabIndex={-1}>
         <Hero openInquiry={() => setInquiryOpen(true)} />

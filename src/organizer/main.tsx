@@ -1,6 +1,6 @@
 import { siteUrl } from '../components/siteUrl';
 import { mount } from '../components/mount';
-import { Particles } from '../components/Particles';
+import { StarField } from '../components/StarField';
 import { companyLogos, timeline } from './content';
 import { OrganizerForm } from './OrganizerForm';
 import { PhotoCollage } from './PhotoCollage';
@@ -10,7 +10,7 @@ import '../styles/organizer.css';
 function OrganizerPage() {
   return (
     <>
-      <Particles />
+      <StarField />
       <aside className="kickoff-banner" aria-label="Kickoff meeting update">
         <p>
           <strong>Kickoff moved to Tuesday, October 20 · 8:30–10 PM PST.</strong> We’ve moved from Monday
