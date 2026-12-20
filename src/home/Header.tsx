@@ -4,10 +4,10 @@ import { mlhBadgeImageUrl } from './content';
 import { goToSection } from './sectionNavigation';
 
 const navigation = [
-  ['home', 'home'],
-  ['about', 'about'],
-  ['sponsor', 'sponsors'],
-  ['faq', 'faq'],
+  ['home', 'Home'],
+  ['about', 'About'],
+  ['sponsor', 'Sponsors'],
+  ['faq', 'FAQ'],
 ];
 
 export function Header() {

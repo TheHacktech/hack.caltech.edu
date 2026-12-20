@@ -12,6 +12,9 @@ body.home-page {
   --cream-dim: #a9a7b8;
   --accent: #ff8a47;
   --accent-bright: #ffb27a;
+  --card-radius: 12px;
+  --field-radius: 8px;
+  --card-border: 1px solid var(--night-line);
 
   --text-gainsboro: var(--cream);
   --text-white: var(--cream);
@@ -48,10 +51,19 @@ body.home-page .home-dialog :is(p, li) {
   font-family: var(--fontFamily-work-sans);
   font-weight: 400;
 }
+/* Intro paragraphs under section titles match the About and track copy. */
+body.home-page .home-content .section-text {
+  font-size: clamp(1.7rem, 1.5vw, 2rem);
+  line-height: 1.65;
+  text-wrap: balance;
+}
+body.home-page .sponsors .section-text:has(+ .section-text) { margin-block-end: 1.35em; }
+body.home-page .sponsors .section-title { margin-block-end: clamp(20px, 2.4vw, 32px); }
 body.home-page .about-story {
   max-width: 68ch;
   margin-inline: auto;
-  text-align: left;
+  text-align: center;
+  text-wrap: balance;
 }
 body.home-page .about-story a { white-space: normal; }
 body.home-page .section-title,
@@ -62,9 +74,10 @@ body.home-page .award-entry { border-top-color: var(--night-line); }
 
 /* FAQ: flat navy rows with an orange marker. */
 body.home-page .faq-item {
-  border: 1px solid var(--night-line);
-  border-radius: 2px;
+  border: var(--card-border);
+  border-radius: var(--card-radius);
   background: var(--night-1);
+  overflow: hidden;
 }
 body.home-page .faq-question,
 body.home-page .faq-question:is(:active, [aria-expanded="true"]),
@@ -82,11 +95,13 @@ body.home-page .faq-toggle-icon { color: var(--accent); }
 
 /* Track and award tabs. */
 body.home-page .track-options {
-  border-color: var(--night-line);
-  border-radius: 2px;
+  border: var(--card-border);
+  border-radius: var(--card-radius);
   background: var(--night-1);
   box-shadow: none;
+  overflow: hidden;
 }
+body.home-page .track-options button:focus-visible { outline-offset: -4px; }
 body.home-page .track-highlight {
   border: 0;
   border-bottom: 3px solid var(--accent);
@@ -101,12 +116,13 @@ body.home-page .track-options button + button { border-inline-start-color: var(-
 }
 
 /* Photo frames and their controls. */
+/* Photo frames keep their angled corners; only the rim changes. */
 body.home-page .beveled-frame { background: var(--night-line); }
 body.home-page .beveled-frame::before { background: var(--night-1); box-shadow: none; }
 body.home-page .beveled-frame:focus-within { background: var(--accent); }
 body.home-page .gallery-nav,
 body.home-page .gallery-dots {
-  border-color: var(--night-line);
+  border: var(--card-border);
   background: #0d1130e6;
   box-shadow: none;
 }
@@ -118,13 +134,15 @@ body.home-page .gallery-dot.active::before { background: var(--accent); box-shad
 /* Buttons: one flat orange with navy lettering, like the rocket's label. */
 body.home-page .btn.action-button {
   border: 0;
-  border-radius: 2px;
+  border-radius: var(--field-radius);
   background: var(--accent);
   box-shadow: none;
   color: #1d2350;
   text-shadow: none;
 }
 body.home-page .btn.action-button::before { background: var(--accent-bright); box-shadow: none; }
+/* Sized so the social icons under it line up with the last row of footer links. */
+body.home-page .footer-brand .logo-footer img { width: 70px; height: auto; }
 /* Footer socials: bare icons, no tiles. */
 body.home-page .footer .social-list { gap: 18px; }
 body.home-page .footer .social-link,
@@ -141,29 +159,38 @@ body.home-page .footer .social-link:is(:hover, :focus-visible) { color: var(--ac
 body.home-page .footer .social-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 /* Popovers, menu and footer. */
+body.home-page .navbar-link { text-transform: none; font-size: 1.95rem; font-weight: 400; }
 body.home-page .sponsor-popover {
-  border-color: var(--night-line);
-  border-radius: 2px;
+  border: var(--card-border);
+  border-radius: var(--card-radius);
   background: var(--night-1);
   box-shadow: 0 8px 24px #05071880;
 }
 /* The closing bar runs the full width, without the old angled corner. */
 body.home-page .footer-bottom { background-color: #0d1130; clip-path: none; }
 @media (max-width: 991px) {
-  body.home-page .navbar { background-color: var(--night-1); }
+  body.home-page .navbar { background-color: var(--night-1); border: var(--card-border); border-radius: var(--card-radius); }
 }
 
 /* Sponsor and judge dialog. */
 body.home-page .home-dialog::backdrop { background: #060818cc; }
-body.home-page .dialog-panel { background: var(--night-1); }
+body.home-page .home-dialog {
+  padding: 0;
+  border: var(--card-border);
+  border-radius: 16px;
+  background: var(--night-1);
+  clip-path: none;
+  overflow: hidden;
+}
+body.home-page .dialog-panel { background: var(--night-1); clip-path: none; }
 body.home-page .dialog-heading {
   border-bottom-color: var(--night-line);
   background: var(--night-2);
   box-shadow: none;
 }
 body.home-page .dialog-close {
-  border-color: var(--night-line);
-  border-radius: 2px;
+  border: var(--card-border);
+  border-radius: var(--field-radius);
   background: var(--night-1);
   box-shadow: none;
 }
@@ -172,8 +199,8 @@ body.home-page .dialog-body { scrollbar-color: var(--night-line) var(--night-1);
 body.home-page .home-dialog form { border-color: var(--night-line); }
 body.home-page .home-dialog form :is(input, textarea),
 body.home-page .hacker-interest-video {
-  border-color: var(--night-line);
-  border-radius: 2px;
+  border: var(--card-border);
+  border-radius: var(--field-radius);
   background: var(--night-0);
   box-shadow: none;
 }
