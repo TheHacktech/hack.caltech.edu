@@ -2,9 +2,7 @@ import { useEffect, useState } from 'react';
 import { mount } from '../components/mount';
 import { About } from './About';
 import { Faq } from './Faq';
-import { BackToTop } from './BackToTop';
 import { Footer } from './Footer';
-import { VenueMap } from './VenueMap';
 import { Header } from './Header';
 import { Hero } from './Hero';
 import { StarField } from '../components/StarField';
@@ -17,6 +15,7 @@ import '../styles/gallery.css';
 import '../styles/touchups.css';
 import '../styles/home.css';
 import '../styles/home-dialog.css';
+import '../styles/night.css';
 
 function HomePage() {
   const [inquiryOpen, setInquiryOpen] = useState(false);
@@ -35,11 +34,9 @@ function HomePage() {
           <About />
           <Sponsors />
           <Faq />
-          <VenueMap />
         </div>
       </main>
       <Footer />
-      <BackToTop />
       <InquiryDialog open={inquiryOpen} onClose={() => setInquiryOpen(false)} />
     </>
   );

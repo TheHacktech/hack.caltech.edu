@@ -1,18 +1,27 @@
-import { useId, useState } from 'react';
-import { faq } from './content';
+import { useId, useState } from "react";
+import { faq } from "./content";
 
 function FaqItem({ question, answer }: (typeof faq)[number]) {
   const [open, setOpen] = useState(false);
   const id = useId();
   return (
     <div className="faq-item">
-      <button type="button" className="faq-question" aria-expanded={open} aria-controls={id}
-        onClick={() => setOpen(!open)}>
+      <button
+        type="button"
+        className="faq-question"
+        aria-expanded={open}
+        aria-controls={id}
+        onClick={() => setOpen(!open)}
+      >
         {question}
-        <span className="faq-toggle-icon" aria-hidden="true">+</span>
+        <span className="faq-toggle-icon" aria-hidden="true">
+          +
+        </span>
       </button>
       <div className="faq-reveal" id={id} inert={!open}>
-        <div><p className="faq-answer">{answer}</p></div>
+        <div>
+          <p className="faq-answer">{answer}</p>
+        </div>
       </div>
     </div>
   );
@@ -23,11 +32,11 @@ export function Faq() {
     <section className="faq-section" id="faq" aria-labelledby="faq-title">
       <div className="container">
         <h2 className="h2 section-title" id="faq-title">
-          General FAQ
+          FAQ
         </h2>
         <p className="section-text">
-          If you can't find your answer here, feel free to contact us via our email or social media! FAQ
-          last updated December 5, 2026.
+          If you can't find your answer here, feel free to contact us via our
+          email or social media! FAQ last updated December 5, 2026.
         </p>
         <div className="faq-list">
           {faq.map(({ question, answer }) => (

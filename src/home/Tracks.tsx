@@ -107,11 +107,11 @@ export function Tracks() {
   return (
     <>
       <section className="tracks" id="tracks" aria-labelledby="tracks-title">
-        <h3 className="about-subtitle" id="tracks-title">What are the <em>Tracks</em> for 2027?</h3>
+        <h3 className="h2 section-title" id="tracks-title">Tracks</h3>
         <CategorySelector options={tracks} headingId="tracks-title" />
       </section>
       <section className="tracks" id="awards" aria-labelledby="awards-title">
-        <h3 className="about-subtitle" id="awards-title">Hacktech <em>“Best Use Of”</em> Awards</h3>
+        <h3 className="h2 section-title" id="awards-title">Awards</h3>
         <CategorySelector options={awards} headingId="awards-title" />
         <div className="award-entry">
           <p>

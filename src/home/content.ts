@@ -177,7 +177,7 @@ export const faq = [
   {
     question: 'Where is the event held?',
     answer:
-      'Hacktech takes place on Caltech’s campus in Pasadena. Our main venues for 2027 are Avery House and the Annenberg Center for Information Science and Technology. See the map below for directions.',
+      'Hacktech takes place on Caltech’s campus in Pasadena. Our main venues for 2027 are Avery House and the Annenberg Center for Information Science and Technology.',
   },
   {
     question: 'Do I have to be in-person?',

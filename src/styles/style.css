@@ -29,7 +29,7 @@
    */
 
   /* font family */
-  --fontFamily-oxanium: 'Oxanium', cursive;
+  --fontFamily-sometype-mono: 'Sometype Mono', ui-monospace, monospace;
   --fontFamily-work-sans: 'Work Sans', sans-serif;
 
   /* font size */
@@ -146,7 +146,7 @@ html {
 body {
   background-color: rgb(23, 23, 23);
   color: var(--text-gainsboro);
-  font-family: var(--fontFamily-oxanium);
+  font-family: var(--fontFamily-sometype-mono);
   font-size: var(--fontSize-4);
   font-weight: var(--weight-regular);
   line-height: 1.6;

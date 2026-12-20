@@ -11,8 +11,8 @@
   --border-orange-alpha-30: hsla(34, 100%, 63%, 0.3);
   --gradient-1: linear-gradient(to right bottom, hsl(35, 100%, 52%), hsl(32, 100%, 58%), hsl(28, 100%, 60%), hsl(25, 100%, 62%), hsl(22, 100%, 63%), hsl(18, 100%, 69%), hsl(15, 100%, 62%), hsl(21, 100%, 50%));
   --gradient-line: linear-gradient(90deg, transparent 0%, #ff7300 50%, transparent 100%);
-  --font-heading: "Oxanium", cursive;
-  --font-body: "Oxanium", cursive;
+  --font-heading: "Sometype Mono", ui-monospace, monospace;
+  --font-body: "Sometype Mono", ui-monospace, monospace;
   --radius: 8px;
   --shadow: 0 20px 80px rgba(0, 0, 0, 0.38);
 }
