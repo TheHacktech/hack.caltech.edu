@@ -74,7 +74,106 @@
   isolation: isolate;
   overflow: clip;
 }
-.home-page .header { padding-inline: 0; }
+/* The wallpaper fills the hero behind everything else in it. */
+.hero-wallpaper {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center bottom;
+  pointer-events: none;
+}
+/* Scrolling through the wrapper's extra height holds the hero in place and
+   launches the rocket; past it, the page scrolls on as usual. */
+.home-page { --launch-distance: 90svh; }
+.hero-launch::after { content: ""; display: block; height: var(--launch-distance); }
+.hero-launch > .hero { position: sticky; top: 0; min-height: 100svh; }
+.hero-rocket {
+  --rocket-travel: calc(-1 * var(--hero-height, 100svh) - 150%);
+  position: absolute;
+  z-index: 2;
+  left: clamp(10px, 5vw, 96px);
+  bottom: calc(var(--apply-banner-height, 0px) + 8px);
+  height: min(clamp(140px, 32svh, 320px), 50vw);
+  aspect-ratio: 200 / 270;
+  container-type: size;
+  transform: translateY(calc(var(--launch-progress, 0) * var(--rocket-travel)));
+  transition: bottom 500ms ease;
+  will-change: transform;
+}
+.hero-rocket svg { display: block; width: 100%; height: 100%; overflow: visible; transition: filter 150ms ease; }
+.hero-rocket:is(:hover, :focus-visible) svg { filter: brightness(1.12) drop-shadow(0 0 14px rgb(246 223 160 / 45%)); }
+.hero-rocket:focus-visible { outline: 3px solid var(--text-orange); outline-offset: 6px; }
+/* The planet shares the rocket's ground line on the opposite side. */
+.hero-saturn {
+  position: absolute;
+  z-index: 2;
+  right: clamp(6px, 4vw, 80px);
+  bottom: calc(var(--apply-banner-height, 0px) + 8px);
+  height: min(clamp(130px, 30svh, 270px), 36vw);
+  aspect-ratio: 340 / 240;
+  container-type: size;
+  padding: 0;
+  transition: bottom 500ms ease;
+}
+.hero-saturn svg { display: block; width: 100%; height: 100%; overflow: visible; transition: filter 150ms ease; }
+.hero-saturn:is(:hover, :focus-visible) svg { filter: brightness(1.12) drop-shadow(0 0 14px rgb(246 223 160 / 45%)); }
+.hero-saturn:focus-visible { outline: 3px solid var(--text-orange); outline-offset: 6px; }
+.saturn-label {
+  position: absolute;
+  top: 37%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: #1d2350;
+  font-family: 'Oxanium', system-ui, sans-serif;
+  font-size: 6.9cqh;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: 0.03em;
+  text-align: center;
+  text-transform: uppercase;
+}
+.saturn-label > span { display: block; white-space: nowrap; }
+/* Small planets take the label on three larger lines. */
+@media (max-width: 600px) {
+  .saturn-label { width: 30cqw; font-size: 8.8cqh; line-height: 1.05; }
+  .saturn-label > span { white-space: normal; }
+}
+/* Hard edges echo the wallpaper's pixelled outlines. */
+.rocket-shapes, .rocket-flame, .saturn-shapes { shape-rendering: crispEdges; }
+/* Real text laid over the fuselage, sized with the rocket. */
+.rocket-label {
+  position: absolute;
+  top: 64%;
+  left: 50%;
+  width: 46cqw;
+  transform: translate(-50%, -50%);
+  color: #1d2350;
+  font-family: 'Oxanium', system-ui, sans-serif;
+  font-size: 8.2cqh;
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: 0.04em;
+  text-align: center;
+  text-transform: uppercase;
+}
+.rocket-flame, .rocket-flame-flicker { transform-box: fill-box; transform-origin: 50% 0; }
+.rocket-flame { transform: scale(calc(0.5 + 0.5 * var(--flame-progress, 0)), var(--flame-progress, 0)); }
+.rocket-flame-flicker { animation: rocket-flicker 110ms steps(2, jump-none) infinite alternate; }
+@keyframes rocket-flicker {
+  from { transform: scale(1, 0.86); }
+  to { transform: scale(0.94, 1.04); }
+}
+@keyframes rocket-launch {
+  to { transform: translateY(var(--rocket-travel)); }
+}
+@keyframes rocket-ignite {
+  from { transform: scale(0.5, 0); }
+  to { transform: scale(1, 1); }
+}
+.home-page .header { padding-inline: 0; transform: translateY(var(--header-pin, 0px)); }
 .home-page .header-bar, .home-page .hero-title-wrapper {
   width: min(100%, var(--wordmark-max, 100%));
   margin: 0 auto;
@@ -91,11 +190,9 @@
 }
 .home-page #particles-js { position: fixed; z-index: 0; opacity: 1; }
 .hero > .container { position: relative; z-index: 1; flex-shrink: 0; width: 100%; }
-/* The hero contents linger while the section edge scrolls over them. */
-.hero > .container,
-.hero-scene {
-  transform: translateY(var(--hero-lag, 0px));
-}
+/* The wordmark and date sit in the pinned hero untransformed, so they hold for
+   the launch and then leave with it. Only the scene spacer drifts. */
+.hero-scene { transform: translateY(var(--hero-lag, 0px)); }
 .hero-scene {
   position: relative;
   --art-bottom: calc(-2px - clamp(6px, 1.2vw, 18px));
@@ -180,14 +277,31 @@
 /* Let the browser sample these transforms on its own scroll timeline. */
 @supports (animation-timeline: scroll(root)) and (animation-range: 0px 100px) {
   @media (prefers-reduced-motion: no-preference) {
-    .hero > .container, .hero-scene, .hero-flare-motion, .hero-divider::before {
+    .hero-scene, .hero-flare-motion, .hero-divider::before {
       animation: hero-drift auto linear both;
       animation-timeline: scroll(root);
-      animation-range: 0px var(--hero-height, 100svh);
+      animation-range: var(--launch-distance) calc(var(--launch-distance) + var(--hero-height, 100svh));
     }
-    .hero > .container, .hero-scene { --travel: calc(var(--hero-height, 100svh) * 0.6); }
+    /* The header holds its place for the launch, then scrolls away with the hero. */
+    .home-page .header, .home-page .header.active {
+      --travel: var(--launch-distance);
+      animation: hero-drift auto linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0px var(--launch-distance);
+    }
+    .hero-rocket, .rocket-flame {
+      animation: rocket-launch auto cubic-bezier(0.4, 0, 1, 1) both;
+      animation-timeline: scroll(root);
+      animation-range: 0px var(--launch-distance);
+    }
+    .rocket-flame {
+      animation-name: rocket-ignite;
+      animation-timing-function: linear;
+      animation-range-end: calc(var(--launch-distance) * 0.16);
+    }
+    .hero-scene { --travel: calc(var(--hero-height, 100svh) * 0.6); }
     .hero-flare-motion { --travel: var(--flare-drop); }
-    .hero-divider::before { animation-name: edge-shadow; animation-range-end: 180px; }
+    .hero-divider::before { animation-name: edge-shadow; animation-range-end: calc(var(--launch-distance) + 180px); }
   }
 }
 @keyframes hero-drift {
@@ -589,6 +703,12 @@
   .home-page #mlh-trust-badge { width: 48px; }
 }
 @media (prefers-reduced-motion: reduce) {
+  /* No pin and no launch: the rocket stays put as a plain link. */
+  .home-page { --launch-distance: 0px; }
+  .hero-launch > .hero { position: relative; min-height: 0; }
+  .hero-rocket { transform: none; transition: none; }
+  .hero-saturn { transition: none; }
+  .rocket-flame { display: none; }
   .hero-layer, .hero-flare-motion { will-change: auto; transform: none; }
   .hero-flare-entrance { animation: none; }
   .hero-scene img { animation: none; }

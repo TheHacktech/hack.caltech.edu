@@ -8,8 +8,6 @@ import { Footer } from './Footer';
 import { VenueMap } from './VenueMap';
 import { Header } from './Header';
 import { Hero } from './Hero';
-import { ApplicationBanner } from './ApplicationBanner';
-import { showHackerNotification } from './content';
 import { InquiryDialog } from './InquiryDialog';
 import { Sponsors } from './Sponsors';
 import { goToSection, openLegacySection } from './sectionNavigation';
@@ -42,7 +40,6 @@ function HomePage() {
       </main>
       <Footer />
       <BackToTop />
-      {showHackerNotification && <ApplicationBanner />}
       <InquiryDialog open={inquiryOpen} onClose={() => setInquiryOpen(false)} />
     </>
   );
