@@ -120,7 +120,7 @@ export function Sponsors() {
       </svg>
       <div className="container">
         <h2 className="h2 section-title" id="sponsor-title">
-          Hacktech <span className="span">Sponsors</span>
+          Sponsors
         </h2>
         <p className="section-text">
           Our sponsors are essential, providing support that helps us create an

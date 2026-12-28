@@ -10,7 +10,7 @@ export function About() {
       <div className="container">
         <div className="about-column">
           <h2 className="h2 section-title" id="about-title">
-            About <span className="span">Hacktech</span>
+            About
           </h2>
           <dl className="hero-stats-overlay" aria-labelledby="stats-label">
             {stats.map(({ count, suffix, label }) => (

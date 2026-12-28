@@ -3,7 +3,8 @@ import { StarField } from '../components/StarField';
 import { createElement, useRef } from 'react';
 import { applicationPortalUrl } from './content';
 import { trackApplyClick } from './productionAnalytics';
-import { eventDate, eventStart } from './schedule';
+import { eventDateShort, eventStart } from './schedule';
+import { useCursorParallax } from './useCursorParallax';
 import { useHeroParallax } from './useHeroParallax';
 import { HeroRocket } from './HeroRocket';
 
@@ -26,6 +27,7 @@ function isWallpaperSky(x: number, y: number, width: number, height: number) {
 export function Hero({ openInquiry }: HeroProps) {
   const hero = useRef<HTMLElement>(null);
   useHeroParallax(hero);
+  useCursorParallax(hero);
 
   return (
     <div className="hero-launch">
@@ -38,11 +40,11 @@ export function Hero({ openInquiry }: HeroProps) {
       />
       <StarField className="hero-stars" isSky={isWallpaperSky} />
       <div className="container">
-        <h1 className="hero-title-wrapper">
-          <img src={siteUrl('images/logo-text.svg')} alt="Hacktech by Caltech" className="hero-title-image" />
+        <h1 className="hero-title-wrapper hero-title-text" aria-label="Hacktech by Caltech">
+          Hacktech
         </h1>
         <p className="section-subtitle hero-date">
-          <time dateTime={eventStart}>{eventDate}</time>
+          <time dateTime={eventStart}>{eventDateShort}</time>
         </p>
         <div className="hero-passes">
           <a

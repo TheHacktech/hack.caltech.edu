@@ -106,56 +106,64 @@
 /* The planet shares the rocket's ground line on the opposite side. */
 .hero-rocket svg { display: block; width: 100%; height: 100%; overflow: visible; }
 .hero-rocket { pointer-events: none; }
-/* Tickets: the hero's two actions, side by side under the date. */
+/* The mouse shifts each hero layer by a different amount: the wallpaper drifts
+   against the cursor, the text and rocket with it. */
+.hero-wallpaper { scale: 1.05; translate: calc(var(--cursor-x, 0) * -14px) calc(var(--cursor-y, 0) * -8px); }
+.hero-stars { translate: calc(var(--cursor-x, 0) * -5px) calc(var(--cursor-y, 0) * -3px); }
+.hero > .container { translate: calc(var(--cursor-x, 0) * 10px) calc(var(--cursor-y, 0) * 6px); }
+.hero-rocket { translate: calc(var(--cursor-x, 0) * 26px) calc(var(--cursor-y, 0) * 12px); }
+/* Pixel tickets: the hero's two actions, side by side under the date. */
 .hero-passes {
   display: flex;
   justify-content: center;
-  gap: 16px;
-  margin: clamp(18px, 3svh, 32px) auto 0;
+  gap: 18px;
+  margin: clamp(30px, 5.5svh, 56px) auto 0;
 }
 .hero-pass {
-  --stub: 54px;
-  --notch: 8px;
+  --px: 4px;
+  --face: #ece3cc;
+  --light: #fff8e6;
+  --edge: #8f8fa6;
+  --depth: 8px;
   display: flex;
   align-items: stretch;
-  width: min(280px, 44vw);
-  height: 56px;
-  padding: 0;
-  border-radius: 8px;
-  background: #ece3cc;
+  gap: 12px;
+  height: 64px;
+  padding: var(--px) 22px var(--depth) 18px;
+  background: var(--face);
+  /* A lit top row and a thick lower edge, in whole pixels. */
+  box-shadow: inset 0 var(--px) 0 var(--light), inset 0 calc(-1 * var(--depth)) 0 var(--edge);
+  /* Corners step in two pixels at a time instead of curving. */
+  clip-path: polygon(
+    0 calc(2 * var(--px)), var(--px) calc(2 * var(--px)), var(--px) var(--px), calc(2 * var(--px)) var(--px), calc(2 * var(--px)) 0,
+    calc(100% - 2 * var(--px)) 0, calc(100% - 2 * var(--px)) var(--px), calc(100% - var(--px)) var(--px), calc(100% - var(--px)) calc(2 * var(--px)), 100% calc(2 * var(--px)),
+    100% calc(100% - 2 * var(--px)), calc(100% - var(--px)) calc(100% - 2 * var(--px)), calc(100% - var(--px)) calc(100% - var(--px)), calc(100% - 2 * var(--px)) calc(100% - var(--px)), calc(100% - 2 * var(--px)) 100%,
+    calc(2 * var(--px)) 100%, calc(2 * var(--px)) calc(100% - var(--px)), var(--px) calc(100% - var(--px)), var(--px) calc(100% - 2 * var(--px)), 0 calc(100% - 2 * var(--px))
+  );
   color: #1d2350;
   font-family: 'Geist Mono', ui-monospace, monospace;
   font-size: 1.7rem;
-  font-weight: 600;
-  letter-spacing: 0.06em;
+  font-weight: 700;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  /* Punch a half-circle out of each edge where the stub tears off. */
-  -webkit-mask: radial-gradient(circle var(--notch) at var(--stub) 0, #0000 97%, #000),
-    radial-gradient(circle var(--notch) at var(--stub) 100%, #0000 97%, #000);
-  -webkit-mask-composite: source-in;
-  mask: radial-gradient(circle var(--notch) at var(--stub) 0, #0000 97%, #000),
-    radial-gradient(circle var(--notch) at var(--stub) 100%, #0000 97%, #000);
-  mask-composite: intersect;
-  transition: transform 140ms ease, filter 140ms ease;
+  transition: filter 120ms ease;
 }
-.hero-pass--apply { background: #ff8a47; }
+.hero-pass--apply { --face: #ff8a47; --light: #ffb27a; --edge: #a93a14; }
 .hero-pass-stub {
   display: grid;
   flex: none;
   place-items: center;
-  width: var(--stub);
-  border-right: 2px dashed currentColor;
   font-size: 2.5rem;
 }
-.hero-pass-label { display: grid; flex: 1; place-items: center; padding-inline: 8px; white-space: nowrap; }
-.hero-pass:is(:hover, :focus-visible) { transform: translateY(-2px); filter: brightness(1.08); }
-.hero-pass:active { transform: translateY(1px); filter: brightness(0.96); }
-.hero-pass:focus-visible { outline: 3px solid #fff6d6; outline-offset: 3px; }
+.hero-pass-label { display: grid; place-items: center; white-space: nowrap; }
+.hero-pass:is(:hover, :focus-visible) { filter: brightness(1.08); }
+/* The face sinks toward its edge when pressed. */
+.hero-pass:active { --depth: 3px; padding-top: calc(var(--px) + 5px); filter: brightness(0.97); }
+.hero-pass:focus-visible { outline: 4px solid #fff6d6; outline-offset: 4px; clip-path: none; }
 @media (max-width: 640px) {
-  .hero-passes { gap: 10px; margin-top: 14px; }
-  .hero-pass { --stub: 34px; --notch: 6px; height: 46px; font-size: 1.15rem; letter-spacing: 0.03em; }
+  .hero-passes { gap: 10px; margin-top: 26px; }
+  .hero-pass { --px: 3px; --depth: 6px; gap: 7px; height: 50px; padding-inline: 11px 13px; font-size: 1.15rem; letter-spacing: 0.03em; }
   .hero-pass-stub { font-size: 1.8rem; }
-  .hero-pass-label { padding-inline: 4px; }
 }
 /* Hard edges echo the wallpaper's pixelled outlines. */
 .rocket-shapes, .rocket-flame { shape-rendering: crispEdges; }
@@ -186,7 +194,7 @@
 }
 .home-page .hero .hero-date {
   margin: clamp(12px, 2vw, 24px) 0 0;
-  font-size: clamp(1.8rem, 3.5vw, 3.5rem);
+  font-size: clamp(1.6rem, 3vw, 3rem);
 }
 /* Shooting stars cross the hero between its wallpaper and its text. */
 .hero-stars { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; }
@@ -324,7 +332,7 @@
   .home-page { --wordmark-max: 125svh; }
   .home-page .hero .hero-date {
     margin-top: clamp(12px, 2svh, 24px);
-    font-size: clamp(1.8rem, 3.5svh, 3.5rem);
+    font-size: clamp(1.6rem, 3svh, 3rem);
   }
   .hero-actions { margin-top: clamp(14px, 2svh, 24px); }
   .hero-scene { flex: 1 1 0; height: auto; margin-top: clamp(16px, 2.5svh, 28px); }

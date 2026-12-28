@@ -8,6 +8,10 @@ const calendar = new Intl.DateTimeFormat('en-US', { dateStyle: 'long', timeZone:
 export const eventDate = calendar.formatRange(new Date(eventStart), new Date(eventEnd))
   .replace(/\s*–\s*/, '–');
 
+// The hero shows the month abbreviated and a dot before the year: "Feb 26–28 · 2027".
+export const eventDateShort = new Intl.DateTimeFormat('en-US', { dateStyle: 'medium', timeZone: 'UTC' })
+  .formatRange(new Date(eventStart), new Date(eventEnd)).replace(/\s*–\s*/, '–').replace(', ', ' · ');
+
 const deadline = new Date(applicationDeadline);
 const pacific = { timeZone: 'America/Los_Angeles' };
 const day = deadline.toLocaleDateString('en-US', { ...pacific, dateStyle: 'long' });

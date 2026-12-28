@@ -66,8 +66,33 @@ body.home-page .about-story {
   text-wrap: balance;
 }
 body.home-page .about-story a { white-space: normal; }
+/* Section headings use an arcade display face; it has one weight. */
+@font-face {
+  font-family: 'Karmatic Arcade';
+  src: url('../fonts/karmatic-arcade.ttf') format('truetype');
+  font-weight: 400;
+  font-display: swap;
+}
+/* The hero wordmark is set in the same face, sized to span the container. */
+body.home-page .hero-title-text {
+  color: #fff;
+  font-family: 'Karmatic Arcade', var(--fontFamily-geist-mono);
+  font-size: clamp(3.1rem, 8.8vw, 11.2rem);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.14em;
+  margin-right: -0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
 body.home-page .section-title,
-body.home-page .about-subtitle { color: var(--cream-bright); text-transform: uppercase; letter-spacing: 0.02em; }
+body.home-page .about-subtitle {
+  color: #fff;
+  font-family: 'Karmatic Arcade', var(--fontFamily-geist-mono);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
 body.home-page .stat + .stat { border-left-color: var(--night-line); }
 body.home-page .stat-text { color: var(--cream-dim); }
 body.home-page .award-entry { border-top-color: var(--night-line); }
