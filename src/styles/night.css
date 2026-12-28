@@ -263,3 +263,78 @@ body.home-page .hacker-interest-video {
 }
 body.home-page .home-dialog a:hover,
 body.home-page .inquiry-back:hover { color: var(--accent-bright); }
+
+/* Footer: three plain columns under a pixel rule, with the credit beneath. */
+body.home-page .pixel-footer { padding: 0; color: var(--cream); overflow: hidden; }
+body.home-page .pixel-footer-columns {
+  display: grid;
+  gap: 36px;
+  padding-top: clamp(36px, 5vw, 56px);
+}
+@media (min-width: 768px) {
+  body.home-page .pixel-footer-columns { grid-template-columns: 1fr auto auto; gap: clamp(40px, 6vw, 88px); }
+  body.home-page .pixel-footer-column address { max-width: 24ch; }
+}
+body.home-page .pixel-footer-logo {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: #fff;
+  font-family: 'Karmatic Arcade', var(--fontFamily-geist-mono);
+  font-size: clamp(2.4rem, 2.6vw, 3rem);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+body.home-page .pixel-footer-logo img { width: auto; height: 56px; }
+body.home-page .pixel-footer-socials { display: flex; gap: 18px; margin-top: 22px; font-size: 2.6rem; }
+body.home-page .pixel-footer-title {
+  margin-bottom: 16px;
+  color: #fff;
+  font-family: 'Karmatic Arcade', var(--fontFamily-geist-mono);
+  font-size: 2rem;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+body.home-page .pixel-footer-column { font-size: 1.55rem; line-height: 1.5; }
+body.home-page .pixel-footer-column ul { display: grid; gap: 10px; }
+body.home-page .pixel-footer-column address { margin-bottom: 10px; font-style: normal; }
+body.home-page .pixel-footer a { display: inline; color: var(--cream); }
+body.home-page .pixel-footer a:is(:hover, :focus-visible) { color: var(--accent); }
+body.home-page .pixel-footer :is(a, button):focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+/* Launch pad: a pixel ground strip across the page with the rocket parked on it. */
+body.home-page .pixel-footer-ground {
+  position: relative;
+  margin-top: clamp(72px, 9vw, 112px);
+  padding: 14px 16px 16px;
+  border-top: calc(2 * var(--px)) solid var(--night-line);
+  background: var(--night-2);
+}
+/* Low blocks along the horizon, drawn as copies of one pixel slab. */
+body.home-page .pixel-footer-ground::before {
+  content: "";
+  position: absolute;
+  bottom: calc(100% + 2 * var(--px));
+  left: 6%;
+  width: calc(6 * var(--px));
+  height: calc(2 * var(--px));
+  background: var(--night-line);
+  box-shadow:
+    22vw 0 var(--night-line),
+    calc(22vw + 3 * var(--px)) 0 var(--night-line),
+    calc(22vw + 2 * var(--px)) calc(-2 * var(--px)) var(--night-line),
+    48vw 0 var(--night-line),
+    66vw 0 var(--night-line),
+    calc(66vw + 4 * var(--px)) 0 var(--night-line),
+    calc(66vw + 4 * var(--px)) calc(-2 * var(--px)) var(--night-line);
+}
+body.home-page .pixel-footer-rocket {
+  position: absolute;
+  right: clamp(20px, 9vw, 140px);
+  bottom: calc(100% + 2 * var(--px));
+  width: auto;
+  height: clamp(64px, 8vw, 96px);
+  shape-rendering: crispEdges;
+  pointer-events: none;
+}
+body.home-page .pixel-footer-credit { color: var(--cream-dim); font-size: 1.4rem; text-align: center; }

@@ -83,3 +83,12 @@ export function HeroRocket() {
     </div>
   );
 }
+
+/** The same rocket standing still with its engine off, for the footer's launch pad. */
+export function ParkedRocket({ className }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 200 270" aria-hidden="true">
+      {pixels(rocket, 0)}
+    </svg>
+  );
+}
