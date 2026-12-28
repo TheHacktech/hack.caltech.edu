@@ -120,26 +120,17 @@
   margin: clamp(30px, 5.5svh, 56px) auto 0;
 }
 .hero-pass {
-  --px: 4px;
-  --face: #ece3cc;
-  --light: #fff8e6;
-  --edge: #8f8fa6;
-  --depth: 8px;
+  --fill: #ece3cc;
+  --pixel-line: #8f8fa6;
+  position: relative;
   display: flex;
   align-items: stretch;
   gap: 12px;
-  height: 64px;
-  padding: var(--px) 22px var(--depth) 18px;
-  background: var(--face);
-  /* A lit top row and a thick lower edge, in whole pixels. */
-  box-shadow: inset 0 var(--px) 0 var(--light), inset 0 calc(-1 * var(--depth)) 0 var(--edge);
-  /* Corners step in two pixels at a time instead of curving. */
-  clip-path: polygon(
-    0 calc(2 * var(--px)), var(--px) calc(2 * var(--px)), var(--px) var(--px), calc(2 * var(--px)) var(--px), calc(2 * var(--px)) 0,
-    calc(100% - 2 * var(--px)) 0, calc(100% - 2 * var(--px)) var(--px), calc(100% - var(--px)) var(--px), calc(100% - var(--px)) calc(2 * var(--px)), 100% calc(2 * var(--px)),
-    100% calc(100% - 2 * var(--px)), calc(100% - var(--px)) calc(100% - 2 * var(--px)), calc(100% - var(--px)) calc(100% - var(--px)), calc(100% - 2 * var(--px)) calc(100% - var(--px)), calc(100% - 2 * var(--px)) 100%,
-    calc(2 * var(--px)) 100%, calc(2 * var(--px)) calc(100% - var(--px)), var(--px) calc(100% - var(--px)), var(--px) calc(100% - 2 * var(--px)), 0 calc(100% - 2 * var(--px))
-  );
+  height: 60px;
+  padding: 0 24px 0 20px;
+  background: var(--fill);
+  /* The stepped outline and frame are shared with the track and FAQ panels. */
+  clip-path: var(--pixel-outline);
   color: #1d2350;
   font-family: 'Geist Pixel', ui-monospace, monospace;
   font-size: 1.7rem;
@@ -148,7 +139,15 @@
   text-transform: uppercase;
   transition: filter 120ms ease;
 }
-.hero-pass--apply { --face: #ff8a47; --light: #ffb27a; --edge: #a93a14; }
+.hero-pass::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--pixel-line);
+  clip-path: var(--pixel-frame);
+  pointer-events: none;
+}
+.hero-pass--apply { --fill: #ff8a47; --pixel-line: #a93a14; }
 .hero-pass-stub {
   display: grid;
   flex: none;
@@ -156,13 +155,12 @@
   font-size: 2.5rem;
 }
 .hero-pass-label { display: grid; place-items: center; white-space: nowrap; }
-.hero-pass:is(:hover, :focus-visible) { filter: brightness(1.08); }
-/* The face sinks toward its edge when pressed. */
-.hero-pass:active { --depth: 3px; padding-top: calc(var(--px) + 5px); filter: brightness(0.97); }
-.hero-pass:focus-visible { outline: 4px solid #fff6d6; outline-offset: 4px; clip-path: none; }
+.hero-pass:is(:hover, :focus-visible) { filter: brightness(1.1); }
+.hero-pass:active { filter: brightness(0.92); }
+.hero-pass:focus-visible { outline: 2px solid #141a45; outline-offset: -10px; }
 @media (max-width: 640px) {
   .hero-passes { gap: 10px; margin-top: 26px; }
-  .hero-pass { --px: 3px; --depth: 6px; gap: 7px; height: 50px; padding-inline: 11px 13px; font-size: 1.15rem; letter-spacing: 0.03em; }
+  .hero-pass { gap: 7px; height: 48px; padding-inline: 12px 14px; font-size: 1.15rem; letter-spacing: 0.03em; }
   .hero-pass-stub { font-size: 1.8rem; }
 }
 /* Hard edges echo the wallpaper's pixelled outlines. */

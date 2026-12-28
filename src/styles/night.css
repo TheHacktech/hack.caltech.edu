@@ -97,13 +97,34 @@ body.home-page .stat + .stat { border-left-color: var(--night-line); }
 body.home-page .stat-text { color: var(--cream-dim); }
 body.home-page .award-entry { border-top-color: var(--night-line); }
 
-/* FAQ: flat navy rows with an orange marker. */
-body.home-page .faq-item {
-  border: var(--card-border);
-  border-radius: var(--card-radius);
-  background: var(--night-1);
-  overflow: hidden;
+/* Pixel panels: corners step in by two pixels, and a one-pixel frame is laid
+   over the top so fills underneath never break the outline. */
+body.home-page {
+  --px: 4px;
+  --pixel-outline: polygon(0 calc(2 * var(--px)), var(--px) calc(2 * var(--px)), var(--px) var(--px), calc(2 * var(--px)) var(--px), calc(2 * var(--px)) 0, calc(100% - 2 * var(--px)) 0, calc(100% - 2 * var(--px)) var(--px), calc(100% - var(--px)) var(--px), calc(100% - var(--px)) calc(2 * var(--px)), 100% calc(2 * var(--px)), 100% calc(100% - 2 * var(--px)), calc(100% - var(--px)) calc(100% - 2 * var(--px)), calc(100% - var(--px)) calc(100% - var(--px)), calc(100% - 2 * var(--px)) calc(100% - var(--px)), calc(100% - 2 * var(--px)) 100%, calc(2 * var(--px)) 100%, calc(2 * var(--px)) calc(100% - var(--px)), var(--px) calc(100% - var(--px)), var(--px) calc(100% - 2 * var(--px)), 0 calc(100% - 2 * var(--px)));
+  --pixel-frame: polygon(evenodd, 0 calc(2 * var(--px)), var(--px) calc(2 * var(--px)), var(--px) var(--px), calc(2 * var(--px)) var(--px), calc(2 * var(--px)) 0, calc(100% - 2 * var(--px)) 0, calc(100% - 2 * var(--px)) var(--px), calc(100% - var(--px)) var(--px), calc(100% - var(--px)) calc(2 * var(--px)), 100% calc(2 * var(--px)), 100% calc(100% - 2 * var(--px)), calc(100% - var(--px)) calc(100% - 2 * var(--px)), calc(100% - var(--px)) calc(100% - var(--px)), calc(100% - 2 * var(--px)) calc(100% - var(--px)), calc(100% - 2 * var(--px)) 100%, calc(2 * var(--px)) 100%, calc(2 * var(--px)) calc(100% - var(--px)), var(--px) calc(100% - var(--px)), var(--px) calc(100% - 2 * var(--px)), 0 calc(100% - 2 * var(--px)), 0 calc(2 * var(--px)), var(--px) calc(2 * var(--px)), calc(2 * var(--px)) calc(2 * var(--px)), calc(2 * var(--px)) var(--px), calc(100% - 2 * var(--px)) var(--px), calc(100% - 2 * var(--px)) calc(2 * var(--px)), calc(100% - var(--px)) calc(2 * var(--px)), calc(100% - var(--px)) calc(100% - 2 * var(--px)), calc(100% - 2 * var(--px)) calc(100% - 2 * var(--px)), calc(100% - 2 * var(--px)) calc(100% - var(--px)), calc(2 * var(--px)) calc(100% - var(--px)), calc(2 * var(--px)) calc(100% - 2 * var(--px)), var(--px) calc(100% - 2 * var(--px)), var(--px) calc(2 * var(--px)));
 }
+body.home-page :is(.faq-item, .track-options) {
+  position: relative;
+  border: 0;
+  border-radius: 0;
+  background: var(--night-1);
+  box-shadow: none;
+  overflow: visible;
+  clip-path: var(--pixel-outline);
+}
+body.home-page :is(.faq-item, .track-options)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: var(--pixel-line, var(--night-line));
+  clip-path: var(--pixel-frame);
+  pointer-events: none;
+}
+
+/* FAQ: the open row's frame and marker turn orange. */
+body.home-page .faq-item:has(.faq-question[aria-expanded="true"]) { --pixel-line: var(--accent); }
 body.home-page .faq-question,
 body.home-page .faq-question:is(:active, [aria-expanded="true"]),
 body.home-page .faq-question:is(:hover, :focus-visible)[aria-expanded="false"]:not(:active) {
@@ -114,28 +135,39 @@ body.home-page .faq-question:is(:hover, :focus-visible)[aria-expanded="false"]:n
   color: var(--cream);
 }
 body.home-page .faq-question:is(:hover, :focus-visible)[aria-expanded="false"]:not(:active) { background: var(--night-2); }
-body.home-page .faq-question[aria-expanded="true"] { color: var(--accent); border-bottom: 1px solid var(--night-line); }
-body.home-page .faq-question:focus-visible { outline: 2px solid var(--accent); outline-offset: -4px; }
-body.home-page .faq-toggle-icon { color: var(--accent); }
-
-/* Track and award tabs. */
-body.home-page .track-options {
-  border: var(--card-border);
-  border-radius: var(--card-radius);
-  background: var(--night-1);
-  box-shadow: none;
-  overflow: hidden;
+body.home-page .faq-question[aria-expanded="true"] { color: var(--accent); }
+body.home-page .faq-question:focus-visible { outline: 2px solid var(--accent); outline-offset: -10px; }
+/* A square marker holding a plus that loses its upright when the row is open. */
+body.home-page .faq-question .faq-toggle-icon {
+  position: relative;
+  flex: none;
+  width: calc(7 * var(--px));
+  height: calc(7 * var(--px));
+  box-shadow: inset 0 0 0 var(--px) currentColor;
+  color: inherit;
+  font-size: 0;
+  transform: none;
 }
-body.home-page .track-options button:focus-visible { outline-offset: -4px; }
+body.home-page .faq-toggle-icon::before,
+body.home-page .faq-toggle-icon::after {
+  content: "";
+  position: absolute;
+  background: currentColor;
+}
+body.home-page .faq-toggle-icon::before { inset: calc(3 * var(--px)) calc(2 * var(--px)); }
+body.home-page .faq-toggle-icon::after { inset: calc(2 * var(--px)) calc(3 * var(--px)); }
+body.home-page .faq-question[aria-expanded="true"] .faq-toggle-icon::after { display: none; }
+
+/* Track and award tabs: pixel dividers, and a block under the selected tab. */
+body.home-page .track-options button:focus-visible { outline-offset: -10px; }
 body.home-page .track-highlight {
   border: 0;
-  border-bottom: 3px solid var(--accent);
   border-radius: 0;
   background: var(--night-2);
-  box-shadow: none;
+  box-shadow: inset 0 calc(-2.5 * var(--px)) 0 var(--accent);
 }
 body.home-page .track-options button { border-radius: 0; }
-body.home-page .track-options button + button { border-inline-start-color: var(--night-line); }
+body.home-page .track-options button + button { border-inline-start: var(--px) solid var(--night-line); }
 @media (hover: hover) {
   body.home-page .track-options button[aria-pressed="false"]:hover { background: #ffffff0a; box-shadow: none; }
 }
