@@ -5,7 +5,10 @@ export function goToSection(id: string) {
   // Move the keyboard starting point along with the viewport.
   section.tabIndex = -1;
   section.focus({ preventScroll: true });
-  section.scrollIntoView({ block: 'start' });
+  // The hero is pinned while the rocket launches, so it already counts as in
+  // view part-way through; going to the very top puts the rocket back down.
+  if (id === 'home') window.scrollTo({ top: 0 });
+  else section.scrollIntoView({ block: 'start' });
 }
 
 export function openLegacySection() {
