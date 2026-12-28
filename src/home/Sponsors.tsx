@@ -123,8 +123,8 @@ export function Sponsors() {
           Sponsors
         </h2>
         <p className="section-text">
-          Our sponsors are essential, providing support that helps us create an
-          amazing event. We’re grateful for their partnership!
+          Our sponsors provide support that helps us create an amazing event for
+          you. We’re grateful for their partnership!
         </p>
         <p className="section-text">
           Below are some of the companies and organizations we’ve worked with in

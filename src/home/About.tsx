@@ -22,16 +22,18 @@ export function About() {
           </dl>
           <div className="about-story">
             <p>
-              Hacktech is Caltech’s annual intercollegiate hackathon. Students
-              come to our campus in Pasadena for 36 hours to build a project,
-              either on their own or in teams of up to four. In 2026, more than
-              350 hackers joined us from over 60 universities.
+              Hacktech is Caltech’s annual premier hackathon. Students come to
+              our campus in Pasadena for 36 hours to design and build innovative
+              tech projects to tackle today's pressing challenges. Last year,
+              more than 350 hackers joined us from over 60 universities all over
+              the world.
             </p>
             <p>
               You can come with an idea you’ve wanted to try or find one when
-              you get here. If it’s your first hackathon, start with a problem
-              you know well and see how much of a working prototype you can put
-              together over a weekend. Browse past projects on our{" "}
+              you get here. We provide food, travel, and lodging so you can
+              focus on bringing your ideas to life. We also organize networking
+              events, sponsor workshops, and other activities. Browse past
+              projects on our{" "}
               <a
                 href="https://hacktech2025.devpost.com/project-gallery"
                 target="_blank"
