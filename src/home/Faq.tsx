@@ -1,8 +1,9 @@
 import { useId, useState } from "react";
 import { faq } from "./content";
 
-function FaqItem({ question, answer }: (typeof faq)[number]) {
-  const [open, setOpen] = useState(false);
+type FaqItemProps = (typeof faq)[number] & { open: boolean; onToggle: () => void };
+
+function FaqItem({ question, answer, open, onToggle }: FaqItemProps) {
   const id = useId();
   return (
     <div className="faq-item">
@@ -11,7 +12,7 @@ function FaqItem({ question, answer }: (typeof faq)[number]) {
         className="faq-question"
         aria-expanded={open}
         aria-controls={id}
-        onClick={() => setOpen(!open)}
+        onClick={onToggle}
       >
         {question}
         <span className="faq-toggle-icon" aria-hidden="true">
@@ -28,6 +29,8 @@ function FaqItem({ question, answer }: (typeof faq)[number]) {
 }
 
 export function Faq() {
+  // Only one answer is open at a time; opening another closes it.
+  const [openQuestion, setOpenQuestion] = useState<string | null>(null);
   return (
     <section className="faq-section" id="faq" aria-labelledby="faq-title">
       <div className="container">
@@ -40,7 +43,13 @@ export function Faq() {
         </p>
         <div className="faq-list">
           {faq.map(({ question, answer }) => (
-            <FaqItem key={question} question={question} answer={answer} />
+            <FaqItem
+              key={question}
+              question={question}
+              answer={answer}
+              open={openQuestion === question}
+              onToggle={() => setOpenQuestion(openQuestion === question ? null : question)}
+            />
           ))}
         </div>
       </div>
