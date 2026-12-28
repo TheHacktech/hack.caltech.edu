@@ -217,12 +217,61 @@ body.home-page .footer .social-link:focus-visible { outline: 2px solid var(--acc
 
 /* Popovers, menu and footer. */
 body.home-page .navbar-link { text-transform: none; font-size: 1.95rem; font-weight: 400; }
-body.home-page .sponsor-popover {
-  border: var(--card-border);
-  border-radius: var(--card-radius);
-  background: var(--night-1);
-  box-shadow: 0 8px 24px #05071880;
+/* Sponsors: hovering frames the logo in pixels, and the card under it uses
+   the same stepped frame in orange, like an open FAQ row. */
+body.home-page .sponsor-logo-trigger { position: relative; border-radius: 0; }
+body.home-page .sponsor-logo-trigger::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--night-line);
+  clip-path: var(--pixel-frame);
+  opacity: 0;
+  pointer-events: none;
 }
+body.home-page .sponsor-logo-trigger:is(:hover, :focus-visible, [aria-pressed="true"])::after { opacity: 1; }
+body.home-page .sponsor-logo-trigger[aria-pressed="true"]::after { background: var(--accent); }
+body.home-page .sponsor-logo-trigger:is(:hover, :focus-visible) img { transform: none; }
+body.home-page .sponsor-logo-trigger:focus-visible { outline: 0; }
+body.home-page .sponsor-popover {
+  margin-top: var(--px);
+  padding: 16px 18px 18px;
+  border: 0;
+  border-radius: 0;
+  background: var(--night-1);
+  box-shadow: none;
+  clip-path: var(--pixel-outline);
+  text-align: left;
+}
+body.home-page .sponsor-popover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--accent);
+  clip-path: var(--pixel-frame);
+  pointer-events: none;
+}
+body.home-page .sponsor-popover h3 {
+  color: var(--accent);
+  font-family: inherit;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+body.home-page .sponsor-popover p { color: var(--cream); }
+/* The link is a small solid pixel button. */
+body.home-page .sponsor-popover a {
+  display: inline-block;
+  margin-top: 4px;
+  padding: 5px 10px;
+  background: var(--accent);
+  color: #1d2350;
+  font-size: 1.3rem;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+body.home-page .sponsor-popover a:is(:hover, :focus-visible) { background: var(--accent-bright); }
 /* The closing bar runs the full width, without the old angled corner. */
 body.home-page .footer-bottom { background-color: #0d1130; clip-path: none; }
 @media (max-width: 991px) {
