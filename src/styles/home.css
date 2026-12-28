@@ -103,62 +103,62 @@
   transition: bottom 500ms ease;
   will-change: transform;
 }
-.hero-rocket svg { display: block; width: 100%; height: 100%; overflow: visible; transition: filter 150ms ease; }
-.hero-rocket:is(:hover, :focus-visible) svg { filter: brightness(1.12) drop-shadow(0 0 14px rgb(246 223 160 / 45%)); }
-.hero-rocket:focus-visible { outline: 3px solid var(--text-orange); outline-offset: 6px; }
 /* The planet shares the rocket's ground line on the opposite side. */
-.hero-saturn {
-  position: absolute;
-  z-index: 2;
-  right: clamp(6px, 4vw, 80px);
-  bottom: calc(var(--apply-banner-height, 0px) + 8px);
-  height: min(clamp(130px, 30svh, 270px), 36vw);
-  aspect-ratio: 340 / 240;
-  container-type: size;
-  padding: 0;
-  transition: bottom 500ms ease;
+.hero-rocket svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.hero-rocket { pointer-events: none; }
+/* Tickets: the hero's two actions, side by side under the date. */
+.hero-passes {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin: clamp(18px, 3svh, 32px) auto 0;
 }
-.hero-saturn svg { display: block; width: 100%; height: 100%; overflow: visible; transition: filter 150ms ease; }
-.hero-saturn:is(:hover, :focus-visible) svg { filter: brightness(1.12) drop-shadow(0 0 14px rgb(246 223 160 / 45%)); }
-.hero-saturn:focus-visible { outline: 3px solid var(--text-orange); outline-offset: 6px; }
-.saturn-label {
-  position: absolute;
-  top: 37%;
-  left: 50%;
-  transform: translate(-50%, -50%);
+.hero-pass {
+  --stub: 54px;
+  --notch: 8px;
+  display: flex;
+  align-items: stretch;
+  width: min(280px, 44vw);
+  height: 56px;
+  padding: 0;
+  border-radius: 8px;
+  background: #ece3cc;
   color: #1d2350;
   font-family: 'Geist Mono', ui-monospace, monospace;
-  font-size: 6.9cqh;
-  font-weight: 700;
-  line-height: 1.1;
-  letter-spacing: 0.03em;
-  text-align: center;
+  font-size: 1.7rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
+  /* Punch a half-circle out of each edge where the stub tears off. */
+  -webkit-mask: radial-gradient(circle var(--notch) at var(--stub) 0, #0000 97%, #000),
+    radial-gradient(circle var(--notch) at var(--stub) 100%, #0000 97%, #000);
+  -webkit-mask-composite: source-in;
+  mask: radial-gradient(circle var(--notch) at var(--stub) 0, #0000 97%, #000),
+    radial-gradient(circle var(--notch) at var(--stub) 100%, #0000 97%, #000);
+  mask-composite: intersect;
+  transition: transform 140ms ease, filter 140ms ease;
 }
-.saturn-label > span { display: block; white-space: nowrap; }
-/* Small planets take the label on three larger lines. */
-@media (max-width: 600px) {
-  .saturn-label { width: 30cqw; font-size: 8.8cqh; line-height: 1.05; }
-  .saturn-label > span { white-space: normal; }
+.hero-pass--apply { background: #ff8a47; }
+.hero-pass-stub {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--stub);
+  border-right: 2px dashed currentColor;
+  font-size: 2.5rem;
+}
+.hero-pass-label { display: grid; flex: 1; place-items: center; padding-inline: 8px; white-space: nowrap; }
+.hero-pass:is(:hover, :focus-visible) { transform: translateY(-2px); filter: brightness(1.08); }
+.hero-pass:active { transform: translateY(1px); filter: brightness(0.96); }
+.hero-pass:focus-visible { outline: 3px solid #fff6d6; outline-offset: 3px; }
+@media (max-width: 640px) {
+  .hero-passes { gap: 10px; margin-top: 14px; }
+  .hero-pass { --stub: 34px; --notch: 6px; height: 46px; font-size: 1.15rem; letter-spacing: 0.03em; }
+  .hero-pass-stub { font-size: 1.8rem; }
+  .hero-pass-label { padding-inline: 4px; }
 }
 /* Hard edges echo the wallpaper's pixelled outlines. */
-.rocket-shapes, .rocket-flame, .saturn-shapes { shape-rendering: crispEdges; }
-/* Real text laid over the fuselage, sized with the rocket. */
-.rocket-label {
-  position: absolute;
-  top: 64%;
-  left: 50%;
-  width: 46cqw;
-  transform: translate(-50%, -50%);
-  color: #1d2350;
-  font-family: 'Geist Mono', ui-monospace, monospace;
-  font-size: 8.2cqh;
-  font-weight: 700;
-  line-height: 1.05;
-  letter-spacing: 0.04em;
-  text-align: center;
-  text-transform: uppercase;
-}
+.rocket-shapes, .rocket-flame { shape-rendering: crispEdges; }
 .rocket-flame, .rocket-flame-flicker { transform-box: fill-box; transform-origin: 50% 0; }
 .rocket-flame { transform: scale(calc(0.5 + 0.5 * var(--flame-progress, 0)), var(--flame-progress, 0)); }
 .rocket-flame-flicker { animation: rocket-flicker 110ms steps(2, jump-none) infinite alternate; }
@@ -691,7 +691,7 @@
   .home-page { --launch-distance: 0px; }
   .hero-launch > .hero { position: relative; min-height: 0; }
   .hero-rocket { transform: none; transition: none; }
-  .hero-saturn { transition: none; }
+  .hero-pass { transition: none; }
   .rocket-flame { display: none; }
   .hero-layer, .hero-flare-motion { will-change: auto; transform: none; }
   .hero-flare-entrance { animation: none; }

@@ -1,15 +1,8 @@
-import { applicationPortalUrl } from './content';
-import { trackApplyClick } from './productionAnalytics';
-
-/** A faceted rocket in the wallpaper's palette; the whole drawing is the apply link. */
+/** A faceted rocket in the wallpaper's palette; decoration that launches as the page scrolls. */
 export function HeroRocket() {
   return (
-    <a
-      href={applicationPortalUrl}
-      className="hero-rocket"
-      onClick={() => trackApplyClick('hero')}
-    >
-      <svg viewBox="0 0 200 270" aria-hidden="true" focusable="false">
+    <div className="hero-rocket" aria-hidden="true">
+      <svg viewBox="0 0 200 270">
         <g className="rocket-flame">
           <g className="rocket-flame-flicker">
             <polygon points="74,260 126,260 119,300 108,352 100,328 93,346 82,300" fill="#f2b765" />
@@ -44,7 +37,6 @@ export function HeroRocket() {
           <polygon points="108,196 108,268 114,268" fill="#d2501f" />
         </g>
       </svg>
-      <span className="rocket-label">Apply Now</span>
-    </a>
+    </div>
   );
 }

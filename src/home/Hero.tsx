@@ -1,10 +1,11 @@
 import { siteUrl } from '../components/siteUrl';
 import { StarField } from '../components/StarField';
-import { useRef } from 'react';
+import { createElement, useRef } from 'react';
+import { applicationPortalUrl } from './content';
+import { trackApplyClick } from './productionAnalytics';
 import { eventDate, eventStart } from './schedule';
 import { useHeroParallax } from './useHeroParallax';
 import { HeroRocket } from './HeroRocket';
-import { HeroSaturn } from './HeroSaturn';
 
 interface HeroProps {
   openInquiry: () => void;
@@ -43,11 +44,34 @@ export function Hero({ openInquiry }: HeroProps) {
         <p className="section-subtitle hero-date">
           <time dateTime={eventStart}>{eventDate}</time>
         </p>
+        <div className="hero-passes">
+          <a
+            href={applicationPortalUrl}
+            className="hero-pass hero-pass--apply"
+            onClick={() => trackApplyClick('hero')}
+          >
+            <span className="hero-pass-stub" aria-hidden="true">
+              {createElement('ion-icon', { name: 'rocket', 'aria-hidden': true })}
+            </span>
+            <span className="hero-pass-label">Apply Now</span>
+          </a>
+          <button
+            type="button"
+            className="hero-pass"
+            aria-haspopup="dialog"
+            aria-controls="application-modal"
+            onClick={openInquiry}
+          >
+            <span className="hero-pass-stub" aria-hidden="true">
+              {createElement('ion-icon', { name: 'planet', 'aria-hidden': true })}
+            </span>
+            <span className="hero-pass-label">Sponsor / Judge</span>
+          </button>
+        </div>
       </div>
       {/* Leaves the lower part of the wallpaper in view. */}
       <div className="hero-scene" aria-hidden="true" />
       <HeroRocket />
-      <HeroSaturn openInquiry={openInquiry} />
       <div className="hero-divider" aria-hidden="true" />
     </section>
     </div>
