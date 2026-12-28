@@ -58,7 +58,7 @@ body.home-page .home-content .section-text {
   text-wrap: balance;
 }
 body.home-page .sponsors .section-text:has(+ .section-text) { margin-block-end: 1.35em; }
-body.home-page .sponsors .section-title { margin-block-end: clamp(20px, 2.4vw, 32px); }
+body.home-page :is(.sponsors, .faq-section) .section-title { margin-block-end: clamp(20px, 2.4vw, 32px); }
 body.home-page .about-story {
   max-width: 68ch;
   margin-inline: auto;
